@@ -56,7 +56,8 @@ th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;le
 <script>
 const API = "https://boofbhgqyniljhzbyyce.supabase.co/rest/v1/rpc/parent_stats";
 const KEY = "sb_publishable_EKyqMNUro5HbENRLqHb3uQ_Zkws9N3x";
-const NAMES = {"k12-m-zerlegen":"🏠 Zahlen zerlegen","k12-m-vergleich":"⚖️ Größer, kleiner, gleich","k12-m-plus20":"➕ Plus und Minus bis 20","k12-m-halb":"🪞 Verdoppeln und Halbieren","k12-m-stellen":"🧱 Zehner und Einer","k12-m-nachbar":"🏘️ Nachbarzahlen","k12-m-folgen":"🔢 Zahlenfolgen","k12-m-plus100":"💯 Plus und Minus bis 100","k12-m-mal":"✖️ Einmaleins","k12-m-geteilt":"➗ Geteilt","k12-m-geld":"💶 Geld zählen","k12-m-uhr":"🕒 Uhr lesen","k12-m-laenge":"📏 Längen","k12-m-text":"📝 Sachaufgaben","k12-m-formen":"🔺 Formen und Körper","k12-m-daten":"📊 Daten und Zufall","k12-d-anlaut":"🔤 Anlaute","k12-d-silben":"👏 Silben klatschen","k12-d-artikel":"📕 der, die, das","k12-d-mehrzahl":"👯 Einzahl und Mehrzahl","k12-d-schreib":"✏️ Richtig geschrieben?","k12-d-wortart":"🏷️ Nomen, Verb, Adjektiv","k12-d-verb":"🏃 Verben verändern","k12-d-steigern":"📈 Adjektive steigern","k12-d-satzzeichen":"❓ Satzzeichen","k12-d-zusammen":"🧩 Zusammengesetzte Wörter","k12-d-abc":"🔡 Das ABC","k12-d-lesen":"📖 Lesen und verstehen","k12-s-baeume":"🌳 Bäume und Pflanzen","k12-s-koerper":"🦷 Mein Körper und die Sinne","k12-s-essen":"🥦 Gesunde Ernährung","k12-s-kalender":"📅 Kalender und Jahreszeiten","k12-s-wetter":"🌦️ Wetter","k12-s-tiere":"🦔 Tiere","k12-s-natur":"🧲 Wasser, Luft und Magnete","k12-s-verkehr":"🚦 Schulweg und Verkehr","k12-s-gemeinschaft":"🤝 Miteinander leben","k12-s-mv":"⚓ Wohnort und Heimat","k12-k-farben":"🎨 Farben mischen","k12-k-musik":"🎵 Instrumente und Musik"};
+const NAMES = {"k12-spiele":"🎮 Spiele","k12-m-zerlegen":"🏠 Zahlen zerlegen","k12-m-vergleich":"⚖️ Größer, kleiner, gleich","k12-m-plus20":"➕ Plus und Minus bis 20","k12-m-halb":"🪞 Verdoppeln und Halbieren","k12-m-stellen":"🧱 Zehner und Einer","k12-m-nachbar":"🏘️ Nachbarzahlen","k12-m-folgen":"🔢 Zahlenfolgen","k12-m-plus100":"💯 Plus und Minus bis 100","k12-m-mal":"✖️ Einmaleins","k12-m-geteilt":"➗ Geteilt","k12-m-geld":"💶 Geld zählen","k12-m-uhr":"🕒 Uhr lesen","k12-m-laenge":"📏 Längen","k12-m-text":"📝 Sachaufgaben","k12-m-formen":"🔺 Formen und Körper","k12-m-daten":"📊 Daten und Zufall","k12-d-anlaut":"🔤 Anlaute","k12-d-silben":"👏 Silben klatschen","k12-d-artikel":"📕 der, die, das","k12-d-mehrzahl":"👯 Einzahl und Mehrzahl","k12-d-schreib":"✏️ Richtig geschrieben?","k12-d-wortart":"🏷️ Nomen, Verb, Adjektiv","k12-d-verb":"🏃 Verben verändern","k12-d-steigern":"📈 Adjektive steigern","k12-d-satzzeichen":"❓ Satzzeichen","k12-d-zusammen":"🧩 Zusammengesetzte Wörter","k12-d-abc":"🔡 Das ABC","k12-d-lesen":"📖 Lesen und verstehen","k12-s-baeume":"🌳 Bäume und Pflanzen","k12-s-koerper":"🦷 Mein Körper und die Sinne","k12-s-essen":"🥦 Gesunde Ernährung","k12-s-kalender":"📅 Kalender und Jahreszeiten","k12-s-wetter":"🌦️ Wetter","k12-s-tiere":"🦔 Tiere","k12-s-natur":"🧲 Wasser, Luft und Magnete","k12-s-verkehr":"🚦 Schulweg und Verkehr","k12-s-gemeinschaft":"🤝 Miteinander leben","k12-s-mv":"⚓ Wohnort und Heimat","k12-k-farben":"🎨 Farben mischen","k12-k-musik":"🎵 Instrumente und Musik"};
+const GN = {ballons:"Ballons platzen", memory:"Tier-Memory", raupe:"Hungrige Raupe", rakete:"Raketenflug"};
 const $ = id => document.getElementById(id);
 const nm = s => NAMES[s] || s;
 const mins = s => s < 60 ? (s ? "<1 Min." : "0 Min.") : Math.round(s/60) + " Min.";
@@ -101,7 +102,8 @@ function render(ev){
     ["Letzte 7 Tage", mins(sum(wk,"sec"))],
     ["Lerntage (7 Tage)", wk.filter(k=>days[k].sec>=300).length + " / 7"],
     ["Richtig beim 1. Versuch", pct(allFirstOk, allFirst)],
-    ["Runden beendet", tests.length]
+    ["Runden beendet", tests.length],
+    ["Spiele gespielt", ev.filter(e => e.k === "game" && e.x.score !== undefined).length]
   ].map(([a,b]) => `<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join("");
 
   const dk = Object.keys(days).sort().reverse(), maxSec = Math.max(1, ...dk.map(k => days[k].sec));
@@ -116,7 +118,7 @@ function render(ev){
     return `<tr><td>${new Date(e.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(nm(e.s))}</td><td>${e.x.score} / ${e.x.max||"?"}</td><td>${p===null?"–":`<span class="${p>=.7?"ok":p<.4?"bad":""}">${Math.round(p*100)} %</span>`}</td></tr>`; }).join("") : `<tr><td colspan="4" class="muted">Noch keine Runde beendet.</td></tr>`);
 
   const lastEv = ev.filter(e => e.k !== "time").slice(-15).reverse();
-  const what = e => e.k === "open" ? "Thema geöffnet" : e.k === "ex" ? (e.x.ok ? "Übungsfrage richtig ✓" : "Übungsfrage falsch ✗") : e.k === "test" ? `Runde beendet: ${e.x.score} / ${e.x.max||"?"} richtig` : e.k;
+  const what = e => e.k === "open" ? "Thema geöffnet" : e.k === "ex" ? (e.x.ok ? "Übungsfrage richtig ✓" : "Übungsfrage falsch ✗") : e.k === "game" ? (e.x.score !== undefined ? `Spiel ${GN[e.x.g]||e.x.g} beendet: ${e.x.score} Punkte` : `Spiel ${GN[e.x.g]||e.x.g} gestartet (1 Ticket)`) : e.k === "test" ? `Runde beendet: ${e.x.score} / ${e.x.max||"?"} richtig` : e.k;
   $("lasttab").innerHTML = lastEv.length ? lastEv.map(e => `<tr><td class="muted">${new Date(e.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(nm(e.s))}</td><td>${what(e)}</td></tr>`).join("") : `<tr><td class="muted">Noch nichts.</td></tr>`;
 }
 $("go").onclick = () => { pin = $("pin").value.trim(); load(); };

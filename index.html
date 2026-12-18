@@ -75,9 +75,10 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 <header>
   <button class="home" id="home" type="button">📚 Thore <span>· Lernen</span></button>
   <span class="sp"></span>
-  <span class="stars" id="stars">⭐ 0</span>
+  <span class="stars" id="stars">⭐ 0</span><span class="stars" id="tix" style="background:#efe4ff">🎟️ 0</span>
 </header>
 <main id="main"></main>
+<script src="spiele.js"></script>
 <script>
 // ---------- Hilfsfunktionen ----------
 const R = (a,b) => a + Math.floor(Math.random()*(b-a+1));
@@ -398,10 +399,12 @@ const ALL = FAECHER.flatMap(f => f[4]);
 // ---------- Speicher ----------
 const KEY = "lernen12-v1";
 let st; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ st = {}; }
-st.best ||= {}; st.total ||= 0;
+st.best ||= {}; st.total ||= 0; st.tickets ||= 0; st.tlog ||= {}; st.games ||= {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
 const starStr = n => "⭐".repeat(n) + "☆".repeat(3-n);
-const showStars = () => document.getElementById("stars").textContent = "⭐ " + st.total;
+const showStars = () => { document.getElementById("stars").textContent = "⭐ " + st.total; document.getElementById("tix").textContent = "🎟️ " + st.tickets; };
+const threeStars = () => Object.values(st.best).filter(v => v === 3).length;
+const unlocked = g => threeStars() >= g.need;
 
 // ---------- Lernstatistik (gleiche Datenbank wie bei Titus, Kennung k12-) ----------
 const API = "https://boofbhgqyniljhzbyyce.supabase.co/rest/v1/rpc/log_event";
@@ -475,7 +478,7 @@ const main = document.getElementById("main");
 function home(){
   main.innerHTML = `<p class="hint">Wähle ein Fach. In jeder Runde gibt es 10 Aufgaben und bis zu 3 Sterne.</p>
   <div class="fach">${FAECHER.map(([id,n,ic,c,list]) => { const got = list.reduce((a,t)=>a+(st.best[t.id]||0),0);
-    return `<button data-f="${id}" style="background:${c}"><span class="ic">${ic}</span>${n}<small>⭐ ${got} / ${list.length*3}</small></button>`; }).join("")}</div>
+    return `<button data-f="${id}" style="background:${c}"><span class="ic">${ic}</span>${n}<small>⭐ ${got} / ${list.length*3}</small></button>`; }).join("")}<button data-f="spiele" style="background:#e0457b"><span class="ic">🎮</span>Spiele<small>🎟️ ${st.tickets} Ticket${st.tickets===1?"":"s"}</small></button></div>
   <div class="card" id="aibox" style="font-size:17px;margin-top:20px"></div>
   <div class="foot"><button id="reset" type="button">Fortschritt zurücksetzen</button> &nbsp; <a href="eltern.html" style="color:var(--muted)">Eltern</a></div>`;
   main.querySelectorAll("[data-f]").forEach(b => b.onclick = () => go(b.dataset.f));
@@ -490,10 +493,39 @@ function fach(fid){
   main.querySelectorAll("[data-t]").forEach(b => b.onclick = () => go(b.dataset.t));
 }
 function go(h){ if (location.hash.slice(1) !== h) location.hash = h; else route(); }
-function route(){ stopSay(); curTopic = ""; const h = decodeURIComponent(location.hash.slice(1)); scrollTo(0,0);
+function route(){ stopSay(); if (stopGame) { stopGame(); stopGame = null; } curTopic = ""; const h = decodeURIComponent(location.hash.slice(1)); scrollTo(0,0);
+  if (h === "spiele") return spieleView(); if (h.startsWith("spiel-")) return playGame(h.slice(6));
   if (FAECHER.some(f=>f[0]===h)) return fach(h); const t = ALL.find(x=>x.id===h); if (t) return round(t); home(); }
 addEventListener("hashchange", route);
 document.getElementById("home").onclick = () => go("");
+
+// ---------- Spiele ----------
+let stopGame = null;
+function spieleView(){
+  const n3 = threeStars();
+  main.innerHTML = `<h2>🎮 Spiele</h2><p class="hint">Jede Runde mit 3 Sternen bringt ein Ticket 🎟️ (pro Thema eins am Tag). Ein Spiel kostet ein Ticket. Du hast <b>${st.tickets}</b> Ticket${st.tickets===1?"":"s"} und <b>${n3}</b> ${n3 === 1 ? "Thema" : "Themen"} mit 3 Sternen.</p>
+  <div class="tiles" style="margin-top:12px">${SPIELE.map(g => { const ok = unlocked(g), best = st.games[g.id]?.best;
+    return `<button class="tile" data-g="${g.id}" ${ok ? "" : 'style="opacity:.55"'}><span class="ic">${ok ? g.ic : "🔒"}</span><span><b>${g.name}</b><small>${ok ? (best !== undefined ? "Rekord: " + best + " Punkte" : "Freigeschaltet!") : "Noch " + (g.need - n3) + (g.need - n3 === 1 ? " Thema" : " Themen") + " mit 3 Sternen"}</small></span><span class="st">${ok ? "🎟️ 1" : ""}</span></button>`; }).join("")}</div>`;
+  main.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
+    const g = SPIELE.find(x => x.id === b.dataset.g);
+    if (!unlocked(g)) return alert("Dieses Spiel ist noch gesperrt. Schaffe noch " + (g.need - threeStars()) + (g.need - threeStars() === 1 ? " Thema" : " Themen") + " mit 3 Sternen!");
+    if (st.tickets < 1) return alert("Du brauchst ein Ticket 🎟️. Schaffe eine Runde mit 3 Sternen!");
+    st.tickets--; save(); showStars(); sessionStorage.setItem("lernen12-paid", g.id); go("spiel-" + g.id); });
+}
+function playGame(id){
+  const g = SPIELE.find(x => x.id === id);
+  if (!g || sessionStorage.getItem("lernen12-paid") !== id) return go("spiele");
+  sessionStorage.removeItem("lernen12-paid");
+  main.innerHTML = `<div class="card"><div style="text-align:center;font-size:24px;font-weight:800">${g.ic} ${g.name}</div><p class="hint" style="text-align:center;margin-bottom:12px">${g.info}</p><div id="gbox"></div></div>`;
+  send("spiele", "game", {g: id, phase: "start"});
+  stopGame = g.run(document.getElementById("gbox"), score => {
+    stopGame = null; const rec = st.games[id] ||= {}; const isBest = rec.best === undefined || score > rec.best; if (isBest) rec.best = score; rec.plays = (rec.plays||0) + 1; save();
+    send("spiele", "game", {g: id, score});
+    main.innerHTML = `<div class="card res"><div class="big">${g.ic}</div><p><b>${score} Punkte</b>${isBest ? " – neuer Rekord! 🏆" : ""}</p><p>Du hast noch ${st.tickets} Ticket${st.tickets===1?"":"s"}.</p>
+      <button class="next" style="background:#e0457b" id="gback">Zu den Spielen 🎮</button><button class="next" id="glearn">Weiter lernen 📚</button></div>`;
+    document.getElementById("gback").onclick = () => go("spiele"); document.getElementById("glearn").onclick = () => go("");
+  });
+}
 
 // ---------- Übungsrunde ----------
 function round(t){
@@ -540,12 +572,20 @@ function round(t){
   function next(){ document.onkeydown = null; i++; if (i === qs.length && retry.length){ qs.push(...retry.splice(0)); } if (i < qs.length) show(); else end(); }
   function end(){
     const s = right >= 9 ? 3 : right >= 7 ? 2 : right >= 5 ? 1 : 0, old = st.best[t.id] || 0;
+    const before = SPIELE.filter(unlocked).length;
     if (s > old){ st.total += s - old; st.best[t.id] = s; save(); showStars(); }
     send(t.id, "test", {score: right, max: N, stars: s}); flush(false); curTopic = "";
+    let won = "";
+    if (s === 3) { const today = new Date().toLocaleDateString("sv");
+      if (st.tlog[t.id] !== today) { st.tlog[t.id] = today; st.tickets++; save(); showStars(); won = "🎟️ Du hast ein Spielticket gewonnen!"; }
+      else won = "Für dieses Thema gab es heute schon ein Ticket. Probier ein anderes Thema!"; }
+    const neu = SPIELE.filter(unlocked).slice(before);
     main.innerHTML = `<div class="card res"><div class="big">${starStr(s)}</div><p><b>${right} von ${N}</b> beim ersten Versuch richtig.</p>
       <p>${s===3 ? "Fantastisch! 🏆" : s===2 ? "Sehr gut! Noch ein bisschen üben, dann gibt es 3 Sterne." : s===1 ? "Gut gemacht! Übe noch einmal." : "Weiter üben, du schaffst das! 💪"}</p>
-      <button class="next" id="again">Nochmal 🔁</button><button class="next" style="background:#6b7280" id="back">Zurück zum Fach</button></div>`;
+      ${won ? `<p style="font-weight:700;color:#a3236a">${won}</p>` : ""}${neu.map(g => `<p style="font-weight:800;font-size:24px">🎉 Neues Spiel freigeschaltet: ${g.ic} ${g.name}</p>`).join("")}
+      ${st.tickets ? `<button class="next" style="background:#e0457b" id="togames">Zu den Spielen 🎮</button>` : ""}<button class="next" id="again">Nochmal 🔁</button><button class="next" style="background:#6b7280" id="back">Zurück zum Fach</button></div>`;
     document.getElementById("again").onclick = () => round(t);
+    const tg = document.getElementById("togames"); if (tg) tg.onclick = () => go("spiele");
     document.getElementById("back").onclick = () => go(fid);
     if (s >= 2) say(s===3 ? "Fantastisch!" : "Sehr gut!");
   }
