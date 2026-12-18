@@ -429,7 +429,46 @@ function pickVoice(){ const v = speechSynthesis.getVoices().filter(x=>/^de/i.tes
   const rank = x => /Natural|Neural|Online/i.test(x.name) ? 0 : /Premium|Enhanced|Erweitert/i.test(x.name) ? 1 : /Google/i.test(x.name) ? 2 : /Anna|Katja|Hedda/i.test(x.name) ? 3 : 4;
   voice = v.sort((a,b) => rank(a) - rank(b))[0] || null; }
 if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(t){ if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g," ").replace(/___/g," Lücke ").replace(/·/g," mal ").replace(/−/g," minus ")); u.lang="de-DE"; if (voice) u.voice = voice; u.rate = .9; speechSynthesis.speak(u); }
+const clean = t => String(t).replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/___/g," Lücke ").replace(/·/g," mal ").replace(/−/g," minus ").replace(/\+/g," plus ").replace(/=/g," ist ").replace(/\s+/g," ").trim();
+function sysSay(t){ if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang="de-DE"; if (voice) u.voice = voice; u.rate = .9; speechSynthesis.speak(u); }
+
+// KI-Stimme (Piper "Thorsten", läuft im Browser, wird einmal heruntergeladen und auf dem Gerät gespeichert)
+const AI = {url:"https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm", voice:"de_DE-thorsten-medium", mod:null, ready:false, busy:false, pct:0, err:"", cache:new Map(), queue:Promise.resolve()};
+const audio = new Audio();
+const aiWanted = () => lsg("lernen12-ai") === "1";
+async function aiLoad(){
+  if (AI.ready || AI.busy) return; AI.busy = true; AI.err = ""; aiStatus();
+  try {
+    AI.mod = await import(AI.url);
+    const have = await AI.mod.stored().catch(() => []);
+    if (!have.includes(AI.voice)) await AI.mod.download(AI.voice, p => { if (p.total && /\.onnx$/.test(p.url)) { AI.pct = Math.round(100*p.loaded/p.total); aiStatus(); } });
+    AI.ready = true;
+  } catch(e){ AI.err = "Die KI-Stimme konnte nicht geladen werden. Die normale Stimme wird benutzt."; console.error(e); }
+  AI.busy = false; aiStatus();
+}
+function aiBlob(t){ // nacheinander erzeugen, Ergebnis merken
+  if (!AI.cache.has(t)) { const p = AI.queue.then(() => AI.mod.predict({text:t, voiceId:AI.voice})).then(b => URL.createObjectURL(b)); AI.queue = p.catch(()=>{}); AI.cache.set(t, p); if (AI.cache.size > 60) AI.cache.delete(AI.cache.keys().next().value); }
+  return AI.cache.get(t);
+}
+function prefetch(t){ if (AI.ready) aiBlob(clean(t)).catch(()=>{}); }
+async function say(raw){
+  const t = clean(raw); if (!t) return;
+  stopSay();
+  if (AI.ready) { const me = ++say.n; try { const url = await aiBlob(t); if (me === say.n) { audio.src = url; await audio.play(); } return; } catch(e){ console.error(e); } }
+  sysSay(t);
+}
+say.n = 0;
+function stopSay(){ try { speechSynthesis.cancel(); } catch(e){} audio.pause(); }
+function aiStatus(){
+  const el = document.getElementById("aibox"); if (!el) return;
+  if (AI.ready) el.innerHTML = `🗣️ KI-Stimme aktiv ✓ <button id="aioff" type="button">ausschalten</button>`;
+  else if (AI.busy) el.innerHTML = `🗣️ KI-Stimme wird geladen … ${AI.pct ? AI.pct + " %" : ""}`;
+  else el.innerHTML = `${AI.err ? `<span style="color:var(--bad)">${AI.err}</span><br>` : ""}🗣️ <button id="aion" type="button">Bessere KI-Stimme laden</button> <small>(einmalig ca. 60 MB, am besten im WLAN)</small>`;
+  const on = document.getElementById("aion"), off = document.getElementById("aioff");
+  if (on) on.onclick = () => { try { localStorage.setItem("lernen12-ai","1"); } catch(e){} aiLoad(); };
+  if (off) off.onclick = () => { try { localStorage.setItem("lernen12-ai","0"); } catch(e){} AI.ready = false; aiStatus(); };
+}
+if (aiWanted()) aiLoad();
 
 // ---------- Ansichten ----------
 const main = document.getElementById("main");
@@ -437,9 +476,11 @@ function home(){
   main.innerHTML = `<p class="hint">Wähle ein Fach. In jeder Runde gibt es 10 Aufgaben und bis zu 3 Sterne.</p>
   <div class="fach">${FAECHER.map(([id,n,ic,c,list]) => { const got = list.reduce((a,t)=>a+(st.best[t.id]||0),0);
     return `<button data-f="${id}" style="background:${c}"><span class="ic">${ic}</span>${n}<small>⭐ ${got} / ${list.length*3}</small></button>`; }).join("")}</div>
+  <div class="card" id="aibox" style="font-size:17px;margin-top:20px"></div>
   <div class="foot"><button id="reset" type="button">Fortschritt zurücksetzen</button> &nbsp; <a href="eltern.html" style="color:var(--muted)">Eltern</a></div>`;
   main.querySelectorAll("[data-f]").forEach(b => b.onclick = () => go(b.dataset.f));
   document.getElementById("reset").onclick = () => { if (confirm("Alle Sterne löschen?")) { st = {best:{}, total:0}; save(); showStars(); home(); } };
+  aiStatus();
 }
 function fach(fid){
   const f = FAECHER.find(x=>x[0]===fid); if (!f) return home();
@@ -449,7 +490,7 @@ function fach(fid){
   main.querySelectorAll("[data-t]").forEach(b => b.onclick = () => go(b.dataset.t));
 }
 function go(h){ if (location.hash.slice(1) !== h) location.hash = h; else route(); }
-function route(){ try { speechSynthesis.cancel(); } catch(e){} curTopic = ""; const h = decodeURIComponent(location.hash.slice(1)); scrollTo(0,0);
+function route(){ stopSay(); curTopic = ""; const h = decodeURIComponent(location.hash.slice(1)); scrollTo(0,0);
   if (FAECHER.some(f=>f[0]===h)) return fach(h); const t = ALL.find(x=>x.id===h); if (t) return round(t); home(); }
 addEventListener("hashchange", route);
 document.getElementById("home").onclick = () => go("");
@@ -471,7 +512,10 @@ function round(t){
       ${q.input ? `<div class="ans"><output id="out"></output></div><div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join("")}<button data-k="del">⌫</button><button data-k="0">0</button><button data-k="ok" class="go">✔</button></div>`
                  : `<div class="ch" id="ch">${q.choices.map(c=>`<button data-c="${esc(c)}">${c}</button>`).join("")}</div>`}
       <div class="fb" id="fb"></div><div id="nx"></div></div>`;
-    document.getElementById("say").onclick = () => say(q.say || (q.txt ? q.txt + " " + q.text : q.text));
+    const sayText = q.say || (q.txt ? q.txt + " " + q.text : q.text);
+    const sb = document.getElementById("say");
+    sb.onclick = () => { sb.textContent = "⏳"; say(sayText).finally(() => sb.textContent = "🔊"); };
+    prefetch(sayText); if (qs[i+1]) { const n = qs[i+1]; prefetch(n.say || (n.txt ? n.txt + " " + n.text : n.text)); }
     const fb = document.getElementById("fb");
     function finish(ok, el){
       done = true;
