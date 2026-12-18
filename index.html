@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lernen · Klasse 1 und 2</title>
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#22252b;--muted:#6b7280;--acc:#ff7a1a;--blue:#2f6fde;--ok:#1f9d55;--bad:#d93c3c;--line:#f0e2cc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+body{min-height:100dvh}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--line);padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center}
+header button{border:0;background:none;font:inherit;cursor:pointer}
+.home{font-size:21px;font-weight:800;color:var(--ink);padding:6px 2px}
+.home span{color:var(--acc)}
+.sp{flex:1}
+.stars{font-size:19px;font-weight:700;background:#fff1d6;border-radius:999px;padding:6px 14px;white-space:nowrap}
+main{max-width:880px;margin:0 auto;padding:16px 14px 60px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 4px 10px}
+.hint{color:var(--muted);font-size:16px;margin:4px 4px 0}
+.fach{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:12px}
+.fach button{border:0;border-radius:20px;padding:22px 14px;font:inherit;font-size:21px;font-weight:800;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.fach button .ic{font-size:44px}
+.fach button small{font-weight:600;font-size:15px;opacity:.9}
+.fach button:active{transform:translateY(3px);box-shadow:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;font:inherit;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:78px}
+.tile:active{transform:scale(.98)}
+.tile .ic{font-size:32px;flex:none}
+.tile b{display:block;font-size:17px}
+.tile small{color:var(--muted);font-size:14px}
+.tile .st{margin-left:auto;font-size:17px;letter-spacing:1px;white-space:nowrap}
+.kl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;background:#e8f0ff;color:var(--blue)}
+.kl.k1{background:#e6f7ee;color:var(--ok)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:8px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.prog{flex:1;height:14px;background:#f3e8d6;border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.cnt{font-weight:700;color:var(--muted);white-space:nowrap}
+.say{border:0;background:#e8f0ff;border-radius:12px;font-size:24px;padding:6px 12px;cursor:pointer}
+.q{font-size:26px;font-weight:700;line-height:1.35;margin:14px 0 10px}
+.q .big{font-size:40px}
+.pic{text-align:center;font-size:70px;line-height:1.2;margin:6px 0}
+.txt{font-size:21px;line-height:1.6;background:#fffaf0;border-left:5px solid var(--acc);border-radius:10px;padding:12px 14px;margin:8px 0 6px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.ch button{font:inherit;font-size:24px;font-weight:700;padding:18px 10px;border-radius:16px;border:3px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.ch button:active{transform:scale(.97)}
+.ch button.ok{background:#e3f7ea;border-color:var(--ok);color:var(--ok)}
+.ch button.bad{background:#fde8e8;border-color:var(--bad);color:var(--bad)}
+.ans{display:flex;justify-content:center;margin:14px 0 4px}
+.ans output{min-width:150px;text-align:center;font-size:40px;font-weight:800;border:3px solid var(--blue);border-radius:16px;padding:8px 16px;background:#fff;min-height:68px}
+.ans output.ok{border-color:var(--ok);color:var(--ok);background:#e3f7ea}
+.ans output.bad{border-color:var(--bad);color:var(--bad);background:#fde8e8}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:12px auto 0}
+.pad button{font:inherit;font-size:28px;font-weight:700;padding:14px 0;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.pad button.go{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pad button:active{transform:scale(.96)}
+.fb{min-height:44px;text-align:center;font-size:22px;font-weight:700;margin-top:14px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.next{display:block;margin:12px auto 0;font:inherit;font-size:22px;font-weight:800;color:#fff;background:var(--blue);border:0;border-radius:16px;padding:14px 34px;cursor:pointer}
+.res{text-align:center}
+.res .big{font-size:64px;letter-spacing:6px;margin:10px 0}
+.res p{font-size:22px}
+.coin{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;font-size:17px;font-weight:800;margin:4px;border:3px solid rgba(0,0,0,.15);vertical-align:middle}
+.cu{background:#d98b4b;color:#fff}.au{background:#f2c94c;color:#5b4300}.eu{background:linear-gradient(#f2c94c 0 0) center/62% 62% no-repeat,#c9ccd1;color:#3b3b3b}
+.note{display:inline-flex;align-items:center;justify-content:center;width:96px;height:56px;border-radius:8px;font-size:19px;font-weight:800;margin:4px;vertical-align:middle;border:2px solid rgba(0,0,0,.15)}
+.n5{background:#c9c4bb}.n10{background:#f0a7a0}.n20{background:#9fc3ea}.n50{background:#f5c38b}
+.shape{display:inline-block;vertical-align:middle}
+.foot{color:var(--muted);font-size:14px;text-align:center;margin-top:30px}
+.foot button{font:inherit;font-size:14px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <button class="home" id="home" type="button">📚 Lernen <span>· Klasse 1 + 2</span></button>
+  <span class="sp"></span>
+  <span class="stars" id="stars">⭐ 0</span>
+</header>
+<main id="main"></main>
+<script>
+// ---------- Hilfsfunktionen ----------
+const R = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function nums(ans, lo, hi, spread){ const s = new Set([ans]); let g=0; while (s.size<4 && g++<200){ const v = ans + R(-spread,spread); if (v>=lo && v<=hi) s.add(v);} for (let v=lo; s.size<4 && v<=hi; v++) s.add(v); return shuffle([...s]); }
+const mc = (text, answer, wrong, extra={}) => ({text, answer:String(answer), choices: shuffle([answer, ...wrong].map(String)), ...extra});
+const inp = (text, answer, extra={}) => ({text, answer:String(answer), input:true, ...extra});
+// Fragen aus Liste [frage, richtig, falsch, falsch, falsch, bild?]
+const fromList = list => () => { const [q,a,...rest] = pick(list); const w = rest.filter(x => !/^PIC:/.test(x)); const p = rest.find(x => /^PIC:/.test(x)); return mc(q, a, w, p ? {pic:p.slice(4)} : {}); };
+
+// ---------- Zeichnungen ----------
+function clock(h, m){
+  const ma = m*6, ha = (h%12)*30 + m*0.5; let t = "";
+  for (let i=0;i<12;i++){ const a=i*30*Math.PI/180, r1=i%3?82:76; t += `<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+88*Math.sin(a)}" y2="${100-88*Math.cos(a)}" stroke="#333" stroke-width="${i%3?2:4}"/>`;
+    const n = i||12, rr=64; t += `<text x="${100+rr*Math.sin(a)}" y="${100-rr*Math.cos(a)+7}" font-size="19" text-anchor="middle" font-weight="700" fill="#333">${n}</text>`; }
+  const hand = (ang,len,w,c) => { const a=ang*Math.PI/180; return `<line x1="100" y1="100" x2="${100+len*Math.sin(a)}" y2="${100-len*Math.cos(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
+  return `<svg viewBox="0 0 200 200" width="190" height="190"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#2f6fde" stroke-width="6"/>${t}${hand(ha,44,8,"#d93c3c")}${hand(ma,72,5,"#22252b")}<circle cx="100" cy="100" r="6" fill="#22252b"/></svg>`;
+}
+const SHAPES = {
+  "Kreis": `<circle cx="60" cy="60" r="48" fill="#9fc3ea" stroke="#2f6fde" stroke-width="4"/>`,
+  "Dreieck": `<polygon points="60,10 112,104 8,104" fill="#f5c38b" stroke="#ff7a1a" stroke-width="4"/>`,
+  "Quadrat": `<rect x="14" y="14" width="92" height="92" fill="#b8e6c8" stroke="#1f9d55" stroke-width="4"/>`,
+  "Rechteck": `<rect x="4" y="30" width="112" height="60" fill="#f0a7a0" stroke="#d93c3c" stroke-width="4"/>`
+};
+const shape = n => `<svg class="shape" viewBox="0 0 120 120" width="130" height="130">${SHAPES[n]}</svg>`;
+const COINS = {1:["1 ct","cu"],2:["2 ct","cu"],5:["5 ct","cu"],10:["10 ct","au"],20:["20 ct","au"],50:["50 ct","au"],100:["1 €","eu"],200:["2 €","eu"]};
+const coinHTML = v => COINS[v] ? `<span class="coin ${COINS[v][1]}">${COINS[v][0]}</span>` : `<span class="note n${v/100}">${v/100} €</span>`;
+
+// ---------- Mathe ----------
+const M = [
+ {id:"m-zerlegen", k:1, ic:"🏠", name:"Zahlen zerlegen", sub:"Zahlenhaus bis 20", gen(){
+   const n = Math.random()<.5 ? 10 : R(5,20), a = R(0,n);
+   return inp(`${a} + ___ = ${n}`, n-a, {say:`${a} plus wie viel ist ${n}?`}); }},
+ {id:"m-vergleich", k:1, ic:"⚖️", name:"Größer, kleiner, gleich", sub:"<  >  =", gen(){
+   const hi = Math.random()<.5?20:100, a=R(0,hi), b=Math.random()<.15?a:R(0,hi);
+   return {text:`<span class="big">${a} &nbsp;?&nbsp; ${b}</span>`, say:`Welches Zeichen passt zwischen ${a} und ${b}?`, answer: a<b?"<":a>b?">":"=", choices:["<","=",">"]}; }},
+ {id:"m-plus20", k:1, ic:"➕", name:"Plus und Minus bis 20", sub:"auch über den Zehner", gen(){
+   if (Math.random()<.5){ const a=R(1,12), b=R(1,20-a); return inp(`${a} + ${b} =`, a+b, {say:`${a} plus ${b}`}); }
+   const a=R(5,20), b=R(1,a); return inp(`${a} − ${b} =`, a-b, {say:`${a} minus ${b}`}); }},
+ {id:"m-halb", k:1, ic:"🪞", name:"Verdoppeln und Halbieren", sub:"das Doppelte, die Hälfte", gen(){
+   if (Math.random()<.5){ const a=R(1,Math.random()<.5?10:50); return inp(`Das Doppelte von ${a} ist`, 2*a); }
+   const a=2*R(1,Math.random()<.5?10:50); return inp(`Die Hälfte von ${a} ist`, a/2); }},
+ {id:"m-stellen", k:2, ic:"🧱", name:"Zehner und Einer", sub:"Zahlen bis 100", gen(){
+   const z=R(1,9), e=R(0,9), n=10*z+e, t=R(0,2);
+   if (t===0) return inp(`${z} Zehner und ${e} Einer sind`, n);
+   if (t===1) return inp(`Wie viele Zehner hat die Zahl ${n}?`, z);
+   return inp(`${z*10} + ${e} =`, n, {say:`${z*10} plus ${e}`}); }},
+ {id:"m-nachbar", k:2, ic:"🏘️", name:"Nachbarzahlen", sub:"Vorgänger, Nachfolger, Zehner", gen(){
+   const n=R(2,98), t=R(0,3);
+   if (t===0) return inp(`Der Nachfolger von ${n} ist`, n+1);
+   if (t===1) return inp(`Der Vorgänger von ${n} ist`, n-1);
+   const m = n%10===0 ? n+R(1,9) : n;
+   if (t===2) return inp(`Der kleinere Nachbarzehner von ${m} ist`, Math.floor(m/10)*10);
+   return inp(`Der größere Nachbarzehner von ${m} ist`, Math.ceil(m/10)*10); }},
+ {id:"m-folgen", k:2, ic:"🔢", name:"Zahlenfolgen", sub:"Wie geht es weiter?", gen(){
+   const step=pick([2,3,5,10,-2,-5,-10]), len=4; let s = step>0 ? R(0,40) : R(50,100);
+   const seq=[]; for(let i=0;i<len;i++) seq.push(s+i*step);
+   return inp(`${seq.join(", ")}, ___`, s+len*step, {say:`${seq.join(", ")}. Welche Zahl kommt als Nächstes?`}); }},
+ {id:"m-plus100", k:2, ic:"💯", name:"Plus und Minus bis 100", sub:"Zehner, Einer, Ergänzen", gen(){
+   const t=R(0,4);
+   if (t===0){ const a=10*R(1,8), b=10*R(1,10-a/10); return inp(`${a} + ${b} =`, a+b, {say:`${a} plus ${b}`}); }
+   if (t===1){ const a=R(11,89), b=R(2,9); return a+b<=100 ? inp(`${a} + ${b} =`, a+b, {say:`${a} plus ${b}`}) : inp(`${a} − ${b} =`, a-b, {say:`${a} minus ${b}`}); }
+   if (t===2){ const a=R(30,99), b=R(2,9); return inp(`${a} − ${b} =`, a-b, {say:`${a} minus ${b}`}); }
+   if (t===3){ const a=R(11,60), b=R(11,100-a); return inp(`${a} + ${b} =`, a+b, {say:`${a} plus ${b}`}); }
+   const a=R(5,95); return inp(`${a} + ___ = 100`, 100-a, {say:`${a} plus wie viel ist 100?`}); }},
+ {id:"m-mal", k:2, ic:"✖️", name:"Einmaleins", sub:"alle Reihen bis 10 · 10", gen(){
+   const r = Math.random()<.5 ? pick([1,2,5,10]) : R(1,10), b=R(1,10);
+   return inp(`${b} · ${r} =`, b*r, {say:`${b} mal ${r}`}); }},
+ {id:"m-geteilt", k:2, ic:"➗", name:"Geteilt", sub:"gerecht verteilen", gen(){
+   const d=R(1,10), q=R(1,10);
+   if (Math.random()<.3) return inp(`${d*q} Bonbons werden gerecht an ${d} Kinder verteilt. Wie viele bekommt jedes Kind?`, q);
+   return inp(`${d*q} : ${d} =`, q, {say:`${d*q} geteilt durch ${d}`}); }},
+ {id:"m-geld", k:2, ic:"💶", name:"Geld zählen", sub:"Euro und Cent", gen(){
+   if (Math.random()<.5){ const pool=[1,2,5,10,20,50], c=[]; let s=0; const n=R(2,4); for(let i=0;i<n;i++){ const f=pool.filter(x=>s+x<=100); if(!f.length) break; const v=pick(f); c.push(v); s+=v; }
+     c.sort((a,b)=>b-a); return inp(`Wie viel Cent sind das?`, s, {pic:c.map(coinHTML).join("")}); }
+   const pool=[100,200,500,1000,2000], c=[]; let s=0; const n=R(2,4); for(let i=0;i<n;i++){ const f=pool.filter(x=>s+x<=10000); if(!f.length) break; const v=pick(f); c.push(v); s+=v; }
+   c.sort((a,b)=>b-a); return inp(`Wie viel Euro sind das?`, s/100, {pic:c.map(coinHTML).join("")}); }},
+ {id:"m-uhr", k:2, ic:"🕒", name:"Uhr lesen", sub:"volle, halbe, Viertelstunden", gen(){
+   const h=R(1,12), m=pick([0,0,30,30,15,45]);
+   const name = (h,m) => m===0 ? `${h} Uhr` : m===30 ? `halb ${h%12+1}` : m===15 ? `Viertel nach ${h}` : `Viertel vor ${h%12+1}`;
+   const right = name(h,m), w = new Set([right]); let g=0;
+   while (w.size<4 && g++<50) w.add(name(pick([h,h%12+1,(h+10)%12+1]), pick([0,30,15,45])));
+   return {text:"Wie spät ist es?", say:"Wie spät ist es?", pic:clock(h,m), answer:right, choices:shuffle([...w])}; }},
+ {id:"m-laenge", k:2, ic:"📏", name:"Längen", sub:"Meter und Zentimeter", gen: fromList([
+   ["1 Meter hat wie viele Zentimeter?","100","10","1000","50"],
+   ["1 Zentimeter hat wie viele Millimeter?","10","100","5","1"],
+   ["Was misst man am besten in Metern?","die Länge des Klassenzimmers","die Länge eines Radiergummis","die Dicke einer Münze","die Länge einer Ameise"],
+   ["Was misst man am besten in Zentimetern?","die Länge eines Bleistifts","den Weg zur Oma","die Höhe eines Berges","die Länge einer Straße"],
+   ["Was ist länger?","1 Meter","90 Zentimeter","50 Zentimeter","10 Zentimeter"],
+   ["Ein Bleistift ist ungefähr so lang:","15 cm","15 m","150 cm","1 cm"],
+   ["Eine Tür ist ungefähr so hoch:","2 m","2 cm","20 cm","20 m"],
+   ["Welches Werkzeug misst Längen?","das Lineal","die Waage","die Uhr","das Thermometer"]])},
+ {id:"m-text", k:2, ic:"📝", name:"Sachaufgaben", sub:"Rechengeschichten", gen(){
+   const t=R(0,5);
+   if (t===0){ const a=R(3,15), b=R(2,10); return inp(`Lisa hat ${a} Murmeln. Sie bekommt ${b} dazu. Wie viele hat sie jetzt?`, a+b); }
+   if (t===1){ const a=R(10,30), b=R(2,a-1); return inp(`Im Bus sitzen ${a} Kinder. ${b} steigen aus. Wie viele sitzen noch im Bus?`, a-b); }
+   if (t===2){ const a=R(2,6), b=R(2,10); return inp(`${a} Kinder haben je ${b} Sticker. Wie viele Sticker sind das zusammen?`, a*b); }
+   if (t===3){ const p=R(1,6)*10, q=R(1,4)*10; return inp(`Ein Eis kostet ${p} Cent, ein Lolli ${q} Cent. Wie viel kostet beides zusammen (in Cent)?`, p+q); }
+   if (t===4){ const p=R(2,9)*5; return inp(`Tim hat 1 Euro (100 Cent). Er kauft ein Brötchen für ${p} Cent. Wie viel Cent bekommt er zurück?`, 100-p); }
+   const a=R(2,5); return inp(`Ein Auto hat 4 Räder. Wie viele Räder haben ${a} Autos?`, 4*a); }},
+ {id:"m-formen", k:1, ic:"🔺", name:"Formen und Körper", sub:"Kreis, Würfel, Kugel …", gen(){
+   if (Math.random()<.5){ const n=pick(Object.keys(SHAPES)); return mc("Wie heißt diese Form?", n, Object.keys(SHAPES).filter(x=>x!==n), {pic:shape(n)}); }
+   return fromList([
+    ["Wie viele Ecken hat ein Dreieck?","3","4","2","5"],
+    ["Wie viele Ecken hat ein Quadrat?","4","3","5","6"],
+    ["Wie viele Ecken hat ein Kreis?","0","1","4","2"],
+    ["Wie viele Ecken hat ein Würfel?","8","6","4","12"],
+    ["Wie viele Flächen hat ein Würfel?","6","4","8","12"],
+    ["Welcher Körper kann gut rollen?","die Kugel","der Würfel","der Quader","die Pyramide"],
+    ["Ein Spielwürfel ist ein …","Würfel","Quader","Kugel","Kegel"],
+    ["Ein Ball ist eine …","Kugel","Würfel","Quader","Pyramide"],
+    ["Eine Schuhschachtel ist ein …","Quader","Kugel","Kegel","Zylinder"],
+    ["Ein Quadrat hat 4 gleich lange …","Seiten","Ecken","Kreise","Kanten"]])(); }},
+ {id:"m-daten", k:2, ic:"📊", name:"Daten und Zufall", sub:"Strichliste, sicher, möglich", gen(){
+   if (Math.random()<.5){ const n=R(3,19), f=Math.floor(n/5), r=n%5; const s = "<span style='letter-spacing:2px'>" + "<s>||||</s> ".repeat(f) + "|".repeat(r) + "</span>";
+     return inp(`Welche Zahl zeigt die Strichliste?`, n, {pic:`<div style="font-size:46px;font-family:monospace">${s}</div>`}); }
+   return fromList([
+    ["Ich würfle mit einem normalen Würfel eine 7.","unmöglich","sicher","möglich"],
+    ["Ich würfle mit einem normalen Würfel eine 6.","möglich","sicher","unmöglich"],
+    ["Morgen geht die Sonne auf.","sicher","unmöglich","möglich"],
+    ["Ich werfe eine Münze und es kommt Zahl.","möglich","sicher","unmöglich"],
+    ["In einem Sack sind nur rote Kugeln. Ich ziehe eine rote Kugel.","sicher","möglich","unmöglich"],
+    ["In einem Sack sind nur rote Kugeln. Ich ziehe eine blaue Kugel.","unmöglich","möglich","sicher"],
+    ["Ein Hund lernt fliegen wie ein Vogel.","unmöglich","sicher","möglich"]])(); }}
+];
+
+// ---------- Deutsch ----------
+const PICS = [["🐭","Maus","M"],["🍎","Apfel","A"],["🐟","Fisch","F"],["🌙","Mond","M"],["🏠","Haus","H"],["🚗","Auto","A"],["🍌","Banane","B"],["🐶","Hund","H"],["🦉","Eule","E"],["🌳","Baum","B"],["🐸","Frosch","F"],["🍋","Zitrone","Z"],["🦒","Giraffe","G"],["🐍","Schlange","Sch"],["☀️","Sonne","S"],["🐘","Elefant","E"],["🦁","Löwe","L"],["🐄","Kuh","K"],["🧀","Käse","K"],["🐝","Biene","B"],["🌹","Rose","R"],["🦊","Fuchs","F"],["🐻","Bär","B"],["🍐","Birne","B"],["🐢","Schildkröte","Sch"],["🥚","Ei","Ei"],["🦆","Ente","E"],["⭐","Stern","St"],["🎁","Geschenk","G"],["👑","Krone","K"],["🔑","Schlüssel","Sch"],["🐒","Affe","A"],["🍦","Eis","Ei"],["🐑","Schaf","Sch"],["🦓","Zebra","Z"],["🐇","Hase","H"],["🌷","Tulpe","T"],["🪁","Drachen","D"],["🦷","Zahn","Z"],["🐌","Schnecke","Sch"],["🍅","Tomate","T"],["🐷","Schwein","Sch"],["🎸","Gitarre","G"],["🪑","Stuhl","St"],["🍪","Keks","K"],["🦔","Igel","I"],["🍉","Melone","M"],["🐦","Vogel","V"],["🚂","Zug","Z"],["🥕","Möhre","M"],["🦌","Reh","R"],["🍇","Weintrauben","W"],["🐺","Wolf","W"],["🐙","Oktopus","O"],["🦜","Papagei","P"],["🍕","Pizza","P"],["⚽","Ball","B"],["🛏️","Bett","B"],["🔨","Hammer","H"],["🧦","Socke","S"]];
+const SILBEN = ["Ba-na-ne","Au-to","Maus","Ta-fel","Scho-ko-la-de","Kro-ko-dil","Hund","Te-le-fon","E-le-fant","Blu-me","Schu-le","Fe-der","Ap-fel","Gi-raf-fe","Ra-dier-gum-mi","Ball","Ta-sche","Zi-tro-ne","Mond","Son-ne","Lö-we","Bie-ne","Kuh","Hub-schrau-ber","Kin-der-gar-ten","Ka-nin-chen","Tisch","Fens-ter","Re-gen-bo-gen","Ho-se","Schmet-ter-ling","Igel","Ei","Ro-se","Tel-ler","Pa-pa-gei","Ki-no","Ham-mer","Ba-de-wan-ne","Fuß-ball"];
+const ARTIKEL = [["Hund","der"],["Katze","die"],["Haus","das"],["Baum","der"],["Blume","die"],["Auto","das"],["Tisch","der"],["Schule","die"],["Buch","das"],["Mond","der"],["Sonne","die"],["Kind","das"],["Ball","der"],["Tasche","die"],["Bett","das"],["Apfel","der"],["Banane","die"],["Ei","das"],["Stuhl","der"],["Maus","die"],["Fenster","das"],["Fisch","der"],["Lampe","die"],["Pferd","das"],["Vogel","der"],["Tür","die"],["Glas","das"],["Zug","der"],["Uhr","die"],["Schaf","das"],["Löffel","der"],["Gabel","die"],["Messer","das"],["Igel","der"],["Ente","die"],["Fahrrad","das"],["Schnee","der"],["Hose","die"],["Brot","das"],["Garten","der"]];
+const PLURAL = [["der Hund","die Hunde","die Hunds","die Hunden"],["die Katze","die Katzen","die Katzes","die Kätze"],["das Haus","die Häuser","die Hause","die Hauser"],["der Baum","die Bäume","die Baume","die Baumen"],["die Maus","die Mäuse","die Mause","die Mausen"],["das Kind","die Kinder","die Kinde","die Kinds"],["der Apfel","die Äpfel","die Apfels","die Apfeln"],["die Blume","die Blumen","die Blumes","die Blüme"],["das Buch","die Bücher","die Buche","die Buchs"],["der Ball","die Bälle","die Balls","die Ballen"],["das Auto","die Autos","die Autoen","die Auter"],["der Stuhl","die Stühle","die Stuhls","die Stuhlen"],["die Hand","die Hände","die Hands","die Handen"],["der Vogel","die Vögel","die Vogels","die Vogeln"],["das Ei","die Eier","die Eis","die Eien"],["der Fuß","die Füße","die Fuße","die Fußen"],["die Uhr","die Uhren","die Uhre","die Ühre"],["das Bett","die Betten","die Bette","die Betts"],["der Zahn","die Zähne","die Zahne","die Zahns"],["die Nuss","die Nüsse","die Nussen","die Nusse"]];
+const WORTART = [["Hund","Nomen"],["laufen","Verb"],["groß","Adjektiv"],["Tisch","Nomen"],["springen","Verb"],["schnell","Adjektiv"],["Blume","Nomen"],["lesen","Verb"],["rot","Adjektiv"],["Schule","Nomen"],["malen","Verb"],["klein","Adjektiv"],["Sonne","Nomen"],["singen","Verb"],["lustig","Adjektiv"],["Fahrrad","Nomen"],["schwimmen","Verb"],["kalt","Adjektiv"],["Freund","Nomen"],["essen","Verb"],["laut","Adjektiv"],["Wasser","Nomen"],["schreiben","Verb"],["müde","Adjektiv"],["Mama","Nomen"],["spielen","Verb"],["schön","Adjektiv"],["Hose","Nomen"],["lachen","Verb"],["warm","Adjektiv"]];
+const SCHREIB = [["Sonne","Sone","sonne"],["Hund","Hunt","hund"],["Bäume","Beume","bäume"],["Ball","Bal","ball"],["Mutter","Muter","mutter"],["Kind","Kint","kind"],["Wald","Walt","wald"],["Fahrrad","Farrad","fahrrad"],["Zimmer","Zimer","zimmer"],["Mäuse","Meuse","mäuse"],["Hände","Hende","hände"],["Tasse","Tase","tasse"],["Wasser","Waser","wasser"],["Schiff","Schif","schiff"],["Bett","Bet","bett"],["Puppe","Pupe","puppe"],["Pferd","Pfert","pferd"],["Berg","Berk","berg"],["Zug","Zuk","zug"],["Bild","Bilt","bild"],["Kamm","Kam","kamm"],["Teller","Teler","teller"],["Löffel","Löfel","löffel"],["Brot","Brod","brot"],["Äpfel","Epfel","äpfel"],["Katze","Kaze","katze"],["Hexe","Hekse","hexe"],["Fuchs","Fuks","fuchs"],["Vogel","Fogel","vogel"],["Quelle","Kwelle","quelle"]];
+const STEIGERN = [["groß","größer","am größten"],["klein","kleiner","am kleinsten"],["schnell","schneller","am schnellsten"],["alt","älter","am ältesten"],["jung","jünger","am jüngsten"],["lang","länger","am längsten"],["kurz","kürzer","am kürzesten"],["warm","wärmer","am wärmsten"],["kalt","kälter","am kältesten"],["laut","lauter","am lautesten"],["hoch","höher","am höchsten"],["gut","besser","am besten"],["viel","mehr","am meisten"],["schön","schöner","am schönsten"],["stark","stärker","am stärksten"]];
+const SAETZE = [["Ich gehe heute in die Schule","."],["Wie heißt du","?"],["Pass auf","!"],["Hast du einen Hund","?"],["Der Ball ist rot","."],["Komm sofort her","!"],["Wo wohnst du","?"],["Wir essen zu Mittag","."],["Hilfe","!"],["Magst du Eis","?"],["Mein Bruder ist acht Jahre alt","."],["Wann beginnt die Pause","?"],["Sei leise","!"],["Die Katze schläft auf dem Sofa","."],["Kannst du schwimmen","?"],["Lauf schnell","!"]];
+const ZUSAMMEN = [["Haus","Tür","Haustür","Türhaus"],["Schnee","Mann","Schneemann","Mannschnee"],["Hand","Schuh","Handschuh","Schuhhand"],["Fuß","Ball","Fußball","Ballfuß"],["Apfel","Baum","Apfelbaum","Baumapfel"],["Zahn","Bürste","Zahnbürste","Bürstenzahn"],["Regen","Schirm","Regenschirm","Schirmregen"],["Sonne","Blume","Sonnenblume","Blumensonne"],["Schul","Tasche","Schultasche","Taschenschule"],["Kinder","Zimmer","Kinderzimmer","Zimmerkinder"],["Feuer","Wehr","Feuerwehr","Wehrfeuer"],["Geburts","Tag","Geburtstag","Taggeburt"]];
+const VERBEN = [["laufen","laufe","läufst","läuft","laufen"],["spielen","spiele","spielst","spielt","spielen"],["lesen","lese","liest","liest","lesen"],["fahren","fahre","fährst","fährt","fahren"],["malen","male","malst","malt","malen"],["essen","esse","isst","isst","essen"],["singen","singe","singst","singt","singen"],["schlafen","schlafe","schläfst","schläft","schlafen"],["springen","springe","springst","springt","springen"],["sehen","sehe","siehst","sieht","sehen"]];
+const LESEN = [
+ {t:"Lena hat einen Hund. Er heißt Bello. Bello ist braun und hat lange Ohren. Jeden Morgen geht Lena mit Bello in den Park.", q:[["Wie heißt der Hund?","Bello","Lena","Max","Struppi"],["Welche Farbe hat Bello?","braun","schwarz","weiß","grau"],["Wohin geht Lena mit Bello?","in den Park","in die Schule","zum Bäcker","an den Strand"]]},
+ {t:"Tom und Mia bauen einen Schneemann. Er bekommt eine Möhre als Nase und zwei Steine als Augen. Am Mittag kommt die Sonne heraus. Der Schneemann wird immer kleiner.", q:[["Wer baut den Schneemann?","Tom und Mia","Lena und Tom","Mia und Oma","Paul"],["Was ist die Nase?","eine Möhre","ein Stein","ein Knopf","eine Gurke"],["Warum wird der Schneemann kleiner?","Die Sonne scheint.","Es schneit.","Ein Hund frisst ihn.","Tom nimmt Schnee weg."]]},
+ {t:"Igel sind kleine Tiere mit vielen Stacheln. In der Nacht suchen sie nach Käfern, Würmern und Schnecken. Im Winter halten Igel Winterschlaf unter einem Laubhaufen.", q:[["Wann suchen Igel ihr Futter?","in der Nacht","am Morgen","am Mittag","nie"],["Was machen Igel im Winter?","Winterschlaf","Sie fliegen weg.","Sie schwimmen.","Sie bauen ein Nest im Baum."],["Was fressen Igel?","Käfer und Würmer","Gras und Heu","Nüsse und Äpfel","Fische"]]},
+ {t:"Paul hat Geburtstag. Er wird acht Jahre alt. Seine Oma schenkt ihm ein rotes Fahrrad. Am Nachmittag gibt es Schokoladenkuchen für alle.", q:[["Wie alt wird Paul?","8","7","9","10"],["Was schenkt die Oma?","ein Fahrrad","einen Ball","ein Buch","einen Hund"],["Welche Farbe hat das Geschenk?","rot","blau","grün","gelb"],["Welchen Kuchen gibt es?","Schokoladenkuchen","Apfelkuchen","Käsekuchen","Erdbeerkuchen"]]},
+ {t:"Die Ostsee ist ein Meer im Norden von Deutschland. Im Sommer baden dort viele Menschen. Am Strand findet man Muscheln und manchmal auch Bernstein.", q:[["Wo liegt die Ostsee?","im Norden","im Süden","im Osten von Afrika","in den Bergen"],["Wann baden dort viele Menschen?","im Sommer","im Winter","in der Nacht","nie"],["Was findet man am Strand?","Muscheln und Bernstein","Tannenzapfen","Kastanien","Schnee"]]},
+ {t:"Am Montag regnet es. Ben zieht seine gelben Gummistiefel an. Er springt in jede Pfütze. Zu Hause ist seine Hose ganz nass.", q:[["An welchem Tag regnet es?","am Montag","am Freitag","am Sonntag","am Mittwoch"],["Welche Farbe haben die Gummistiefel?","gelb","rot","blau","grün"],["Was ist zu Hause ganz nass?","die Hose","die Mütze","der Hund","das Buch"]]}
+];
+const D = [
+ {id:"d-anlaut", k:1, ic:"🔤", name:"Anlaute", sub:"Mit welchem Laut beginnt es?", gen(){
+   const [e,w,a] = pick(PICS); const all=[...new Set(PICS.map(x=>x[2]))].filter(x=>x!==a);
+   return mc("Mit welchem Laut beginnt das Wort?", a, shuffle(all).slice(0,3), {pic:e, say:`${w}. Mit welchem Laut beginnt ${w}?`, after:w}); }},
+ {id:"d-silben", k:1, ic:"👏", name:"Silben klatschen", sub:"Wie viele Silben?", gen(){
+   const w = pick(SILBEN), n = w.split("-").length;
+   return {text:`Wie viele Silben hat <b>${w.replace(/-/g,"")}</b>?`, say:`Wie viele Silben hat ${w.replace(/-/g,"")}? Klatsch mit!`, answer:String(n), choices:["1","2","3","4","5"], after:w}; }},
+ {id:"d-artikel", k:1, ic:"📕", name:"der, die, das", sub:"Begleiter finden", gen(){
+   const [w,a] = pick(ARTIKEL); return {text:`___ ${w}`, say:`Der, die oder das ${w}?`, answer:a, choices:["der","die","das"]}; }},
+ {id:"d-mehrzahl", k:1, ic:"👯", name:"Einzahl und Mehrzahl", sub:"Was ist die Mehrzahl?", gen(){
+   const [e,r,...w] = pick(PLURAL); return mc(`Einer: <b>${e}</b><br>Viele: ?`, r, w, {say:`${e}. Wie heißt die Mehrzahl?`}); }},
+ {id:"d-schreib", k:2, ic:"✏️", name:"Richtig geschrieben?", sub:"Rechtschreibung", gen(){
+   const [r,...w] = pick(SCHREIB); return mc("Welches Wort ist richtig geschrieben?", r, w, {say:`Welches Wort ist richtig geschrieben? ${r}`}); }},
+ {id:"d-wortart", k:2, ic:"🏷️", name:"Nomen, Verb, Adjektiv", sub:"Wortarten erkennen", gen(){
+   const [w,a] = pick(WORTART); return {text:`Was ist <b>${w}</b>?`, say:`${w}. Ist das ein Nomen, ein Verb oder ein Adjektiv?`, answer:a, choices:["Nomen","Verb","Adjektiv"]}; }},
+ {id:"d-verb", k:2, ic:"🏃", name:"Verben verändern", sub:"ich, du, er …", gen(){
+   const v = pick(VERBEN), p = R(0,3), who=["ich","du","er","wir"];
+   return mc(`${who[p]} ___ &nbsp;<small>(${v[0]})</small>`, v[p+1], [...new Set(v.slice(1).filter(x=>x!==v[p+1]))].slice(0,3), {say:`${v[0]}. ${who[p]} …?`}); }},
+ {id:"d-steigern", k:2, ic:"📈", name:"Adjektive steigern", sub:"groß, größer, am größten", gen(){
+   const s = pick(STEIGERN), p = R(1,2), o = STEIGERN.filter(x=>x!==s);
+   const wrong = p===1 ? [s[0]+"er", o[0][1], s[2]] : [s[1], "am "+s[0]+"sten", o[1][2]];
+   return mc(`${s[0]}, ${p===1?"___":s[1]}, ${p===2?"___":s[2]}`, s[p], [...new Set(wrong.filter(x=>x!==s[p]))].slice(0,3)); }},
+ {id:"d-satzzeichen", k:2, ic:"❓", name:"Satzzeichen", sub:"Punkt, Fragezeichen, Ausrufezeichen", gen(){
+   const [s,z] = pick(SAETZE); return {text:`${s} ___`, say:`${s}. Welches Satzzeichen passt?`, answer:z, choices:[".","?","!"]}; }},
+ {id:"d-zusammen", k:2, ic:"🧩", name:"Zusammengesetzte Wörter", sub:"Haus + Tür = Haustür", gen(){
+   const [a,b,r,w] = pick(ZUSAMMEN), o = pick(ZUSAMMEN.filter(x=>x[2]!==r)); return mc(`${a} + ${b} = ?`, r, [w, o[2]]); }},
+ {id:"d-abc", k:2, ic:"🔡", name:"Das ABC", sub:"Buchstaben ordnen", gen(){
+   const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+   if (Math.random()<.5){ const i=R(0,24); return mc(`Welcher Buchstabe kommt nach <b>${A[i]}</b>?`, A[i+1], shuffle([...A].filter(x=>x!==A[i+1])).slice(0,3), {say:`Welcher Buchstabe kommt nach ${A[i]}?`}); }
+   const ws = shuffle(ARTIKEL.map(x=>x[0])).filter((w,i,a)=>a.findIndex(y=>y[0]===w[0])===i).slice(0,4);
+   const first = ws.slice().sort((a,b)=>a.localeCompare(b,"de"))[0];
+   return mc("Welches Wort steht im ABC ganz vorne?", first, ws.filter(x=>x!==first)); }},
+ {id:"d-lesen", k:2, ic:"📖", name:"Lesen und verstehen", sub:"kurze Texte", gen(){
+   const L = pick(LESEN), [q,a,...w] = pick(L.q); return mc(q, a, w, {txt:L.t, say:L.t+" "+q}); }}
+];
+
+// ---------- Sachunterricht ----------
+const S = [
+ {id:"s-baeume", k:1, ic:"🌳", name:"Bäume und Pflanzen", sub:"Laub, Nadeln, Blüten", gen: fromList([
+   ["Welcher Baum hat Nadeln?","die Tanne","die Eiche","die Kastanie","der Apfelbaum","PIC:🌲"],
+   ["Welcher Baum verliert im Herbst seine Blätter?","die Buche","die Tanne","die Fichte","die Kiefer","PIC:🍂"],
+   ["Woran wachsen Eicheln?","an der Eiche","an der Tanne","an der Linde","am Apfelbaum"],
+   ["Welcher Teil des Baumes ist in der Erde?","die Wurzel","der Stamm","die Krone","das Blatt"],
+   ["Was braucht eine Pflanze zum Wachsen?","Wasser und Licht","nur Dunkelheit","Saft und Zucker","Steine"],
+   ["Welche Blume blüht schon früh im Jahr?","das Schneeglöckchen","die Sonnenblume","die Aster","die Rose","PIC:🌱"],
+   ["Wie heißt der dicke Teil des Baumes?","der Stamm","die Wurzel","der Ast","die Blüte"],
+   ["Woraus wird eine Pflanze, wenn man sie sät?","aus einem Samen","aus einem Stein","aus einem Blatt","aus Sand"],
+   ["Welche Bäume heißen auch Nadelbäume?","Tanne, Fichte, Kiefer","Eiche, Buche, Linde","Apfel, Birne, Kirsche","Rose, Tulpe, Nelke"],
+   ["Was sammeln viele Kinder im Herbst unter dem Baum?","Kastanien","Schneeflocken","Erdbeeren","Muscheln","PIC:🌰"]])},
+ {id:"s-koerper", k:1, ic:"🦷", name:"Mein Körper und die Sinne", sub:"Zähne, Sinne, Gesundheit", gen: fromList([
+   ["Mit welchem Sinnesorgan hörst du?","mit den Ohren","mit den Augen","mit der Nase","mit der Zunge","PIC:👂"],
+   ["Mit welchem Sinnesorgan riechst du?","mit der Nase","mit den Ohren","mit den Händen","mit den Augen","PIC:👃"],
+   ["Mit welchem Sinnesorgan siehst du?","mit den Augen","mit der Nase","mit der Zunge","mit den Ohren","PIC:👀"],
+   ["Mit welchem Sinnesorgan schmeckst du?","mit der Zunge","mit den Augen","mit den Ohren","mit den Haaren","PIC:👅"],
+   ["Wie viele Sinne hat der Mensch?","5","3","7","10"],
+   ["Wie oft am Tag solltest du die Zähne putzen?","mindestens 2-mal","1-mal in der Woche","nie","nur an Geburtstagen","PIC:🪥"],
+   ["Wie heißen die ersten Zähne eines Kindes?","Milchzähne","Kaffeezähne","Steinzähne","Wackelbeine"],
+   ["Wie lange solltest du Zähne putzen?","etwa 2 bis 3 Minuten","10 Sekunden","eine Stunde","eine halbe Minute"],
+   ["Was ist schlecht für die Zähne?","viel Süßes","Wasser","Möhren","Zähne putzen","PIC:🍬"],
+   ["Wer kontrolliert deine Zähne?","die Zahnärztin oder der Zahnarzt","der Bäcker","die Lehrerin","der Busfahrer"],
+   ["Wo ist dein Herz?","in der Brust","im Bein","im Kopf","in der Hand","PIC:❤️"]])},
+ {id:"s-essen", k:1, ic:"🥦", name:"Gesunde Ernährung", sub:"Was ist gesund?", gen: fromList([
+   ["Was ist das beste Getränk gegen Durst?","Wasser","Cola","Limonade","Eistee","PIC:💧"],
+   ["Wovon solltest du am meisten essen?","Obst und Gemüse","Süßigkeiten","Chips","Kuchen","PIC:🍎"],
+   ["Was ist ein gesundes Pausenbrot?","Vollkornbrot mit Käse und Gurke","Schokoriegel","Gummibärchen","Chips"],
+   ["Wovon solltest du nur wenig essen?","Süßigkeiten","Gemüse","Obst","Wasser"],
+   ["Was gehört zum Gemüse?","Möhre","Apfel","Banane","Kirsche","PIC:🥕"],
+   ["Was gehört zum Obst?","Birne","Gurke","Paprika","Brokkoli","PIC:🍐"],
+   ["Woraus wird Käse gemacht?","aus Milch","aus Mehl","aus Äpfeln","aus Kartoffeln","PIC:🧀"],
+   ["Woraus werden Pommes gemacht?","aus Kartoffeln","aus Milch","aus Reis","aus Äpfeln","PIC:🍟"],
+   ["Was solltest du vor dem Essen tun?","Hände waschen","Fernsehen","Rennen","Schlafen","PIC:🧼"]])},
+ {id:"s-kalender", k:1, ic:"📅", name:"Kalender und Jahreszeiten", sub:"Tage, Monate, Jahreszeiten", gen(){
+   const W=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"], Mo=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"], t=R(0,4);
+   if (t===0){ const i=R(0,6); return mc(`Welcher Tag kommt nach <b>${W[i]}</b>?`, W[(i+1)%7], shuffle(W.filter((x,j)=>j!==(i+1)%7)).slice(0,3)); }
+   if (t===1){ const i=R(0,11); return mc(`Welcher Monat kommt nach <b>${Mo[i]}</b>?`, Mo[(i+1)%12], shuffle(Mo.filter((x,j)=>j!==(i+1)%12)).slice(0,3)); }
+   if (t===2){ const sz=[["Frühling","🌷",["März","April","Mai"]],["Sommer","☀️",["Juni","Juli","August"]],["Herbst","🍂",["September","Oktober","November"]],["Winter","⛄",["Dezember","Januar","Februar"]]]; const s=pick(sz);
+     return mc(`Zu welcher Jahreszeit gehört der <b>${pick(s[2])}</b>?`, s[0], sz.filter(x=>x!==s).map(x=>x[0])); }
+   return fromList([["Wie viele Tage hat eine Woche?","7","5","10","12"],["Wie viele Monate hat ein Jahr?","12","10","7","4"],["Wie viele Jahreszeiten gibt es?","4","2","6","12"],["Welche Tage sind das Wochenende?","Samstag und Sonntag","Montag und Dienstag","Freitag und Montag","Mittwoch und Donnerstag"],["In welchem Monat ist Weihnachten?","Dezember","Juli","März","Oktober","PIC:🎄"],["Wann fallen die Blätter von den Bäumen?","im Herbst","im Sommer","im Frühling","nie","PIC:🍁"]])(); }},
+ {id:"s-wetter", k:2, ic:"🌦️", name:"Wetter", sub:"beobachten und messen", gen: fromList([
+   ["Womit misst man die Temperatur?","mit dem Thermometer","mit dem Lineal","mit der Waage","mit der Uhr","PIC:🌡️"],
+   ["Was fällt im Winter oft vom Himmel?","Schnee","Blätter","Sand","Blüten","PIC:❄️"],
+   ["Was passiert mit Wasser bei großer Kälte?","Es wird zu Eis.","Es wird zu Sand.","Es wird warm.","Es wird zu Luft."],
+   ["Was passiert mit Eis in der warmen Sonne?","Es schmilzt.","Es wird größer.","Es wird härter.","Es wird zu Stein."],
+   ["Was ist ein Gewitter?","Blitz und Donner","nur Sonne","Nebel","Schnee"],
+   ["Was zeigt ein Regenbogen?","viele Farben","nur Schwarz","nur Weiß","nur Blau","PIC:🌈"],
+   ["Wie nennt man Regen, Schnee und Hagel zusammen?","Niederschlag","Wind","Nebel","Wolke"],
+   ["Wo bilden sich Regentropfen?","in den Wolken","im Boden","in den Bäumen","im Meer an Land","PIC:☁️"],
+   ["Was tust du bei einem Gewitter draußen?","Schutz in einem Haus suchen","unter einen hohen Baum stellen","schwimmen gehen","auf einen Berg steigen","PIC:⚡"],
+   ["Bei wie viel Grad gefriert Wasser?","bei 0 Grad","bei 50 Grad","bei 100 Grad","bei 20 Grad"]])},
+ {id:"s-tiere", k:1, ic:"🦔", name:"Tiere", sub:"Lebensweise und Winter", gen: fromList([
+   ["Welches Tier hält Winterschlaf?","der Igel","der Hund","die Katze","das Pferd","PIC:🦔"],
+   ["Welcher Vogel fliegt im Herbst in den Süden?","der Storch","die Amsel","der Spatz","die Meise","PIC:🕊️"],
+   ["Was fressen Kühe?","Gras und Heu","Fleisch","Fische","Schokolade","PIC:🐄"],
+   ["Wo lebt ein Fisch?","im Wasser","im Baum","in der Wüste","in der Erde","PIC:🐟"],
+   ["Welches Tier legt Eier?","das Huhn","die Kuh","das Pferd","der Hund","PIC:🐔"],
+   ["Wie heißt das Kind vom Pferd?","Fohlen","Kalb","Ferkel","Lamm","PIC:🐴"],
+   ["Wie heißt das Kind von der Kuh?","Kalb","Fohlen","Welpe","Küken"],
+   ["Wie heißt das Kind vom Schwein?","Ferkel","Lamm","Kalb","Küken","PIC:🐷"],
+   ["Was wird aus einer Kaulquappe?","ein Frosch","ein Fisch","eine Schnecke","ein Vogel","PIC:🐸"],
+   ["Was wird aus einer Raupe?","ein Schmetterling","eine Biene","ein Käfer","ein Wurm","PIC:🐛"],
+   ["Wie viele Beine hat eine Spinne?","8","6","4","10","PIC:🕷️"],
+   ["Wie viele Beine hat ein Käfer?","6","8","4","2","PIC:🐞"],
+   ["Welches Tier sammelt Nüsse für den Winter?","das Eichhörnchen","der Fuchs","die Ente","der Frosch","PIC:🐿️"]])},
+ {id:"s-natur", k:2, ic:"🧲", name:"Wasser, Luft und Magnete", sub:"Experimente", gen: fromList([
+   ["Was zieht ein Magnet an?","einen Nagel aus Eisen","einen Holzlöffel","ein Blatt Papier","einen Radiergummi","PIC:🧲"],
+   ["Was zieht ein Magnet nicht an?","einen Holzstift","eine Büroklammer","einen Nagel","eine Schraube aus Eisen"],
+   ["Was schwimmt auf dem Wasser?","ein Korken","ein Stein","ein Schlüssel","eine Münze"],
+   ["Was geht im Wasser unter?","ein Stein","ein Korken","ein Blatt","ein Holzstück"],
+   ["Was ist in einem aufgeblasenen Luftballon?","Luft","Wasser","Sand","nichts","PIC:🎈"],
+   ["Wie viele Pole hat ein Magnet?","2","1","3","4"],
+   ["Was passiert, wenn Wasser kocht?","Es wird zu Dampf.","Es wird zu Eis.","Es wird zu Saft.","Es wird rot."],
+   ["Was braucht ein Feuer zum Brennen?","Luft","Wasser","Sand","Eis","PIC:🔥"],
+   ["Warum hängt man nasse Wäsche in den Wind?","damit sie schneller trocknet","damit sie nasser wird","damit sie sauberer wird","damit sie warm wird"]])},
+ {id:"s-verkehr", k:1, ic:"🚦", name:"Schulweg und Verkehr", sub:"sicher unterwegs", gen: fromList([
+   ["Bei welcher Ampelfarbe darfst du gehen?","Grün","Rot","Gelb","Blau","PIC:🚦"],
+   ["Was bedeutet Rot an der Fußgängerampel?","stehen bleiben","gehen","rennen","hüpfen"],
+   ["Wo überquerst du die Straße am sichersten?","am Zebrastreifen oder an der Ampel","zwischen parkenden Autos","in einer Kurve","hinter dem Bus"],
+   ["Was trägst du beim Fahrradfahren auf dem Kopf?","einen Helm","eine Mütze","eine Krone","nichts","PIC:🚲"],
+   ["Welche Kleidung sieht man im Dunkeln gut?","helle Kleidung mit Reflektoren","schwarze Kleidung","dunkelblaue Kleidung","graue Kleidung"],
+   ["Bevor du über die Straße gehst, schaust du …","links, rechts, links","nur nach oben","nur nach unten","gar nicht"],
+   ["Wo fahren Kinder bis 8 Jahre mit dem Fahrrad?","auf dem Gehweg","auf der Autobahn","auf der Straße zwischen Lkw","auf den Schienen"],
+   ["Welche Form hat das Stoppschild?","achteckig","rund","dreieckig","quadratisch","PIC:🛑"]])},
+ {id:"s-gemeinschaft", k:1, ic:"🤝", name:"Miteinander leben", sub:"Regeln, Familie, Gefühle", gen: fromList([
+   ["Was sagst du, wenn jemand dir etwas schenkt?","Danke","Weg damit","Nein","Gar nichts"],
+   ["Was machst du, wenn sich zwei Kinder streiten?","Hilfe holen und Stopp sagen","mitstreiten","auslachen","weglaufen und nichts sagen"],
+   ["Wozu braucht man Regeln in der Klasse?","damit alle gut zusammen lernen können","damit es lauter wird","damit niemand spielt","damit die Pause ausfällt"],
+   ["Was bedeutet die Stopp-Regel?","Wenn jemand Stopp sagt, höre ich sofort auf.","Ich laufe schneller.","Ich rufe lauter.","Ich mache weiter."],
+   ["Wer gehört zu einer Familie?","Eltern, Kinder, Großeltern","nur Haustiere","nur Lehrer","nur Nachbarn"],
+   ["Ein Kind ist traurig. Was kannst du tun?","fragen, was los ist, und trösten","lachen","es ärgern","wegsehen","PIC:😢"],
+   ["Wie meldest du dich im Unterricht?","Ich hebe die Hand.","Ich rufe laut rein.","Ich stehe auf und tanze.","Ich pfeife."]])},
+ {id:"s-mv", k:2, ic:"⚓", name:"Wohnort und Heimat", sub:"Mecklenburg-Vorpommern", gen: fromList([
+   ["An welchem Meer liegt Mecklenburg-Vorpommern?","an der Ostsee","an der Nordsee","am Mittelmeer","am Schwarzen Meer","PIC:🌊"],
+   ["Wie heißt die Hauptstadt von Mecklenburg-Vorpommern?","Schwerin","Rostock","Berlin","Hamburg"],
+   ["Wie heißt die größte Insel Deutschlands?","Rügen","Usedom","Sylt","Fehmarn","PIC:🏝️"],
+   ["Welcher See ist der größte in Mecklenburg-Vorpommern?","die Müritz","der Bodensee","der Chiemsee","der Plauer See"],
+   ["Was zeigt ein Ortsplan?","Straßen und Gebäude eines Ortes","das Wetter","die Uhrzeit","die Speisekarte","PIC:🗺️"],
+   ["Wie heißt die alte Sprache, die man im Norden manchmal spricht?","Plattdeutsch","Bayerisch","Englisch","Latein"],
+   ["Was steht am Meer und zeigt Schiffen den Weg?","ein Leuchtturm","ein Kirchturm","ein Fernsehturm","ein Wasserturm","PIC:🗼"]])}
+];
+
+// ---------- Kunst und Musik ----------
+const K = [
+ {id:"k-farben", k:1, ic:"🎨", name:"Farben mischen", sub:"Kunst", gen: fromList([
+   ["Rot + Gelb = ?","Orange","Grün","Lila","Braun","PIC:🔴➕🟡"],
+   ["Blau + Gelb = ?","Grün","Orange","Lila","Rosa","PIC:🔵➕🟡"],
+   ["Rot + Blau = ?","Lila","Grün","Orange","Gelb","PIC:🔴➕🔵"],
+   ["Rot + Weiß = ?","Rosa","Lila","Orange","Braun","PIC:🔴➕⚪"],
+   ["Welche Farben sind Grundfarben?","Rot, Gelb, Blau","Grün, Lila, Orange","Schwarz, Weiß, Grau","Rosa, Braun, Gold"],
+   ["Welche Farbe hat eine reife Banane?","Gelb","Blau","Lila","Grün"],
+   ["Mit welchem Werkzeug malt man mit Wasserfarben?","mit dem Pinsel","mit der Schere","mit dem Hammer","mit dem Lineal","PIC:🖌️"]])},
+ {id:"k-musik", k:1, ic:"🎵", name:"Instrumente und Musik", sub:"Musik", gen: fromList([
+   ["Wie heißt dieses Instrument?","Trommel","Geige","Flöte","Gitarre","PIC:🥁"],
+   ["Wie heißt dieses Instrument?","Geige","Trommel","Trompete","Klavier","PIC:🎻"],
+   ["Wie heißt dieses Instrument?","Trompete","Flöte","Gitarre","Geige","PIC:🎺"],
+   ["Wie heißt dieses Instrument?","Gitarre","Geige","Trommel","Harfe","PIC:🎸"],
+   ["Wie heißt dieses Instrument?","Klavier","Gitarre","Trompete","Flöte","PIC:🎹"],
+   ["Welches Instrument hat Saiten?","die Gitarre","die Trommel","die Flöte","die Trompete"],
+   ["In welches Instrument bläst man?","die Flöte","das Klavier","die Trommel","die Geige"],
+   ["Wie nennt man Musik, die sehr leise ist?","piano","forte","schnell","hoch"],
+   ["Wie nennt man Musik, die sehr laut ist?","forte","piano","langsam","tief"],
+   ["Wie heißen die Zeichen, mit denen man Musik aufschreibt?","Noten","Buchstaben","Zahlen","Punkte"]])}
+];
+
+const FAECHER = [
+ ["deutsch","Deutsch","📖","#ff7a1a",D],
+ ["mathe","Mathe","➗","#2f6fde",M],
+ ["sach","Sachunterricht","🌍","#1f9d55",S],
+ ["kunst","Kunst und Musik","🎨","#a855f7",K]];
+const ALL = FAECHER.flatMap(f => f[4]);
+
+// ---------- Speicher ----------
+const KEY = "lernen12-v1";
+let st; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ st = {}; }
+st.best ||= {}; st.total ||= 0;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
+const starStr = n => "⭐".repeat(n) + "☆".repeat(3-n);
+const showStars = () => document.getElementById("stars").textContent = "⭐ " + st.total;
+
+// ---------- Vorlesen ----------
+let voice = null;
+function pickVoice(){ const v = speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang)); voice = v.find(x=>/Katja|Anna|Hedda|Google/i.test(x.name)) || v[0] || null; }
+if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(t){ if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g," ").replace(/___/g," Lücke ").replace(/·/g," mal ").replace(/−/g," minus ")); u.lang="de-DE"; if (voice) u.voice = voice; u.rate = .9; speechSynthesis.speak(u); }
+
+// ---------- Ansichten ----------
+const main = document.getElementById("main");
+function home(){
+  main.innerHTML = `<p class="hint">Wähle ein Fach. In jeder Runde gibt es 10 Aufgaben und bis zu 3 Sterne.</p>
+  <div class="fach">${FAECHER.map(([id,n,ic,c,list]) => { const got = list.reduce((a,t)=>a+(st.best[t.id]||0),0);
+    return `<button data-f="${id}" style="background:${c}"><span class="ic">${ic}</span>${n}<small>⭐ ${got} / ${list.length*3}</small></button>`; }).join("")}</div>
+  <div class="foot"><button id="reset" type="button">Fortschritt zurücksetzen</button></div>`;
+  main.querySelectorAll("[data-f]").forEach(b => b.onclick = () => go(b.dataset.f));
+  document.getElementById("reset").onclick = () => { if (confirm("Alle Sterne löschen?")) { st = {best:{}, total:0}; save(); showStars(); home(); } };
+}
+function fach(fid){
+  const f = FAECHER.find(x=>x[0]===fid); if (!f) return home();
+  const [id,n,ic,c,list] = f, k1 = list.filter(t=>t.k===1), k2 = list.filter(t=>t.k===2);
+  const tile = t => `<button class="tile" data-t="${t.id}"><span class="ic">${t.ic}</span><span><b>${t.name}</b><small><span class="kl k${t.k}">Kl. ${t.k}</span>${t.sub}</small></span><span class="st">${starStr(st.best[t.id]||0)}</span></button>`;
+  main.innerHTML = `<h2>${ic} ${n} · Klasse 1</h2><div class="tiles">${k1.map(tile).join("")}</div><h2>${ic} ${n} · Klasse 2</h2><div class="tiles">${k2.map(tile).join("")}</div>`;
+  main.querySelectorAll("[data-t]").forEach(b => b.onclick = () => go(b.dataset.t));
+}
+function go(h){ if (location.hash.slice(1) !== h) location.hash = h; else route(); }
+function route(){ speechSynthesis && speechSynthesis.cancel && speechSynthesis.cancel(); const h = decodeURIComponent(location.hash.slice(1)); scrollTo(0,0);
+  if (FAECHER.some(f=>f[0]===h)) return fach(h); const t = ALL.find(x=>x.id===h); if (t) return round(t); home(); }
+addEventListener("hashchange", route);
+document.getElementById("home").onclick = () => go("");
+
+// ---------- Übungsrunde ----------
+function round(t){
+  const N = 10, qs = [], seen = new Set(); let g = 0;
+  while (qs.length < N && g++ < 300){ const q = t.gen(); const key = q.text + q.answer + (q.pic||"") + (q.txt||""); if (seen.has(key) && g < 250) continue; seen.add(key); qs.push(q); }
+  let i = 0, right = 0; const retry = [];
+  const fid = FAECHER.find(f=>f[4].includes(t))[0];
+  function show(){
+    const q = qs[i], total = qs.length; let val = "", done = false;
+    main.innerHTML = `<div class="card">
+      <div class="top"><button class="say" id="say" title="Vorlesen">🔊</button><div class="prog"><i style="width:${100*i/total}%"></i></div><span class="cnt">${i+1} / ${total}</span></div>
+      ${q.txt ? `<div class="txt">${esc(q.txt)}</div>` : ""}
+      <div class="q">${q.text}</div>
+      ${q.pic ? `<div class="pic">${q.pic}</div>` : ""}
+      ${q.input ? `<div class="ans"><output id="out"></output></div><div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join("")}<button data-k="del">⌫</button><button data-k="0">0</button><button data-k="ok" class="go">✔</button></div>`
+                 : `<div class="ch" id="ch">${q.choices.map(c=>`<button data-c="${esc(c)}">${c}</button>`).join("")}</div>`}
+      <div class="fb" id="fb"></div><div id="nx"></div></div>`;
+    document.getElementById("say").onclick = () => say(q.say || (q.txt ? q.txt + " " + q.text : q.text));
+    const fb = document.getElementById("fb");
+    function finish(ok, el){
+      done = true;
+      if (ok){ if (!q.retry) right++; fb.className = "fb ok"; fb.textContent = pick(["Super! 🎉","Richtig! 👍","Toll gemacht! ⭐","Klasse! 🙌","Genau! 😊"]); }
+      else { fb.className = "fb bad"; fb.innerHTML = `Richtig ist: <b>${q.answer}</b>${q.after ? ` &nbsp;(${q.after})` : ""}`; if (!q.retry) { retry.push({...q, retry:true}); } }
+      const nb = document.createElement("button"); nb.className = "next"; nb.textContent = "Weiter ➜"; nb.onclick = next; document.getElementById("nx").appendChild(nb); nb.focus();
+    }
+    if (q.input){
+      const out = document.getElementById("out");
+      const press = k => { if (done) return; if (k==="del") val = val.slice(0,-1); else if (k==="ok"){ if (!val) return; const ok = val === q.answer; out.className = ok ? "ok" : "bad"; finish(ok); return; } else if (val.length < 4) val += k; out.textContent = val; };
+      document.getElementById("pad").onclick = e => { const b = e.target.closest("[data-k]"); if (b) press(b.dataset.k); };
+      document.onkeydown = e => { if (done){ if (e.key==="Enter") next(); return; } if (/^\d$/.test(e.key)) press(e.key); else if (e.key==="Backspace") press("del"); else if (e.key==="Enter") press("ok"); };
+    } else {
+      document.onkeydown = e => { if (done && e.key==="Enter") next(); };
+      document.getElementById("ch").onclick = e => { const b = e.target.closest("[data-c]"); if (!b || done) return;
+        const ok = b.dataset.c === q.answer; b.classList.add(ok ? "ok" : "bad");
+        if (!ok) document.querySelectorAll("#ch button").forEach(x => { if (x.dataset.c === q.answer) x.classList.add("ok"); });
+        finish(ok); };
+    }
+  }
+  function next(){ document.onkeydown = null; i++; if (i === qs.length && retry.length){ qs.push(...retry.splice(0)); } if (i < qs.length) show(); else end(); }
+  function end(){
+    const s = right >= 9 ? 3 : right >= 7 ? 2 : right >= 5 ? 1 : 0, old = st.best[t.id] || 0;
+    if (s > old){ st.total += s - old; st.best[t.id] = s; save(); showStars(); }
+    main.innerHTML = `<div class="card res"><div class="big">${starStr(s)}</div><p><b>${right} von ${N}</b> beim ersten Versuch richtig.</p>
+      <p>${s===3 ? "Fantastisch! 🏆" : s===2 ? "Sehr gut! Noch ein bisschen üben, dann gibt es 3 Sterne." : s===1 ? "Gut gemacht! Übe noch einmal." : "Weiter üben, du schaffst das! 💪"}</p>
+      <button class="next" id="again">Nochmal 🔁</button><button class="next" style="background:#6b7280" id="back">Zurück zum Fach</button></div>`;
+    document.getElementById("again").onclick = () => round(t);
+    document.getElementById("back").onclick = () => go(fid);
+    if (s >= 2) say(s===3 ? "Fantastisch!" : "Sehr gut!");
+  }
+  show();
+}
+showStars(); route();
+</script>
+</body>
+</html>
