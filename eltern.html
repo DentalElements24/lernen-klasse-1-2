@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eltern · Lernstatistik Thore</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1b1f24;--muted:#5d6670;--acc:#2350d8;--line:#dfe3e8;--ok:#1a7f45;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:6px 0 14px}
+h2{font-size:17px;margin:24px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:26px;margin-top:4px}
+.kpi small{color:var(--muted)}
+input,button,select{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line)}
+button{background:var(--acc);color:#fff;border:0;font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.bar{height:10px;background:#e8ecf3;border-radius:6px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.muted{color:var(--muted)}
+.chip{display:inline-block;background:#eef2fb;border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#err{color:var(--bad);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📊 Lernstatistik Thore</h1>
+<div id="login" class="card">
+  <p>PIN eingeben:</p>
+  <div class="row"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" size="10"><button id="go">Anzeigen</button></div>
+  <div id="err"></div>
+</div>
+<div id="out" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <select id="days"><option value="7">Letzte 7 Tage</option><option value="14" selected>Letzte 14 Tage</option><option value="30">Letzte 30 Tage</option><option value="90">Letzte 90 Tage</option></select>
+    <label class="muted"><input type="checkbox" id="notrack"> Dieses Gerät nicht mitzählen</label>
+    <button id="reload">Aktualisieren</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <h2>Pro Tag</h2><div class="card"><table id="daytab"></table></div>
+  <h2>Pro Fach</h2><div class="card"><table id="subtab"></table></div>
+  <h2>Übungsrunden</h2><div class="card"><table id="testtab"></table></div>
+  <h2>Letzte Aktivität</h2><div class="card"><table id="lasttab"></table></div>
+  <p class="muted">Lernzeit zählt nur, solange eine Übungsrunde offen ist, der Bildschirm an ist und Thore innerhalb der letzten 2 Minuten etwas getippt hat. „Richtig beim 1. Versuch“ heißt: Die Aufgabe war beim ersten Antworten richtig. Eine Runde hat 10 Aufgaben. Titus’ Statistik steht auf seiner eigenen Elternseite.</p>
+</div>
+</div>
+<script>
+const API = "https://boofbhgqyniljhzbyyce.supabase.co/rest/v1/rpc/parent_stats";
+const KEY = "sb_publishable_EKyqMNUro5HbENRLqHb3uQ_Zkws9N3x";
+const NAMES = {"k12-m-zerlegen":"🏠 Zahlen zerlegen","k12-m-vergleich":"⚖️ Größer, kleiner, gleich","k12-m-plus20":"➕ Plus und Minus bis 20","k12-m-halb":"🪞 Verdoppeln und Halbieren","k12-m-stellen":"🧱 Zehner und Einer","k12-m-nachbar":"🏘️ Nachbarzahlen","k12-m-folgen":"🔢 Zahlenfolgen","k12-m-plus100":"💯 Plus und Minus bis 100","k12-m-mal":"✖️ Einmaleins","k12-m-geteilt":"➗ Geteilt","k12-m-geld":"💶 Geld zählen","k12-m-uhr":"🕒 Uhr lesen","k12-m-laenge":"📏 Längen","k12-m-text":"📝 Sachaufgaben","k12-m-formen":"🔺 Formen und Körper","k12-m-daten":"📊 Daten und Zufall","k12-d-anlaut":"🔤 Anlaute","k12-d-silben":"👏 Silben klatschen","k12-d-artikel":"📕 der, die, das","k12-d-mehrzahl":"👯 Einzahl und Mehrzahl","k12-d-schreib":"✏️ Richtig geschrieben?","k12-d-wortart":"🏷️ Nomen, Verb, Adjektiv","k12-d-verb":"🏃 Verben verändern","k12-d-steigern":"📈 Adjektive steigern","k12-d-satzzeichen":"❓ Satzzeichen","k12-d-zusammen":"🧩 Zusammengesetzte Wörter","k12-d-abc":"🔡 Das ABC","k12-d-lesen":"📖 Lesen und verstehen","k12-s-baeume":"🌳 Bäume und Pflanzen","k12-s-koerper":"🦷 Mein Körper und die Sinne","k12-s-essen":"🥦 Gesunde Ernährung","k12-s-kalender":"📅 Kalender und Jahreszeiten","k12-s-wetter":"🌦️ Wetter","k12-s-tiere":"🦔 Tiere","k12-s-natur":"🧲 Wasser, Luft und Magnete","k12-s-verkehr":"🚦 Schulweg und Verkehr","k12-s-gemeinschaft":"🤝 Miteinander leben","k12-s-mv":"⚓ Wohnort und Heimat","k12-k-farben":"🎨 Farben mischen","k12-k-musik":"🎵 Instrumente und Musik"};
+const $ = id => document.getElementById(id);
+const nm = s => NAMES[s] || s;
+const mins = s => s < 60 ? (s ? "<1 Min." : "0 Min.") : Math.round(s/60) + " Min.";
+const dkey = t => new Date(t).toLocaleDateString("sv");
+const dlabel = k => new Date(k+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let pin = sessionStorage.getItem("eltern-pin") || "";
+try { $("notrack").checked = localStorage.getItem("lernen12-notrack") === "1"; } catch(e){}
+$("notrack").onchange = e => { try { localStorage.setItem("lernen12-notrack", e.target.checked ? "1" : "0"); } catch(x){} };
+
+async function load(){
+  $("err").textContent = "";
+  const r = await fetch(API, {method:"POST", headers:{"apikey":KEY,"Content-Type":"application/json"}, body: JSON.stringify({p_pin: pin, p_days: +$("days").value})});
+  if (!r.ok) { $("err").textContent = r.status === 400 || r.status === 500 ? "PIN falsch." : "Fehler " + r.status; sessionStorage.removeItem("eltern-pin"); $("login").hidden = false; $("out").hidden = true; return; }
+  sessionStorage.setItem("eltern-pin", pin);
+  try { if (localStorage.getItem("lernen12-notrack") === null) { localStorage.setItem("lernen12-notrack","1"); $("notrack").checked = true; } } catch(e){}
+  $("login").hidden = true; $("out").hidden = false;
+  render(((await r.json()).events || []).filter(e => String(e.s).startsWith("k12-")));
+}
+
+function render(ev){
+  const days = {}, subs = {}, tests = [], first = {};
+  const D = k => days[k] ||= {sec:0, subj:{}, ex:0, ok:0, first:0, firstOk:0, tests:0};
+  const S = s => subs[s] ||= {sec:0, ex:0, ok:0, first:0, firstOk:0, best:null, last:null};
+  for (const e of ev) {
+    const k = dkey(e.ts), d = D(k), s = S(e.s);
+    if (e.k === "time") { const v = +e.x.sec||0; d.sec += v; s.sec += v; d.subj[e.s] = (d.subj[e.s]||0) + v; }
+    if (e.k === "ex") {
+      d.ex++; s.ex++; if (e.x.ok) { d.ok++; s.ok++; }
+      const fk = e.s + "|" + e.x.k;
+      if (!first[fk]) { first[fk] = 1; d.first++; s.first++; if (e.x.ok) { d.firstOk++; s.firstOk++; } }
+    }
+    if (e.k === "test") { d.tests++; tests.push(e); const p = e.x.max ? e.x.score / e.x.max : null; if (p !== null && (s.best === null || p > s.best)) s.best = p; }
+    s.last = e.ts;
+  }
+  const tk = dkey(Date.now()), wk = Object.keys(days).filter(k => (Date.now() - new Date(k+"T12:00")) < 7*864e5);
+  const sum = (ks, f) => ks.reduce((a,k) => a + days[k][f], 0);
+  const pct = (a,b) => b ? Math.round(100*a/b) + " %" : "–";
+  const allFirst = Object.values(subs).reduce((a,s)=>a+s.first,0), allFirstOk = Object.values(subs).reduce((a,s)=>a+s.firstOk,0);
+  $("kpis").innerHTML = [
+    ["Heute gelernt", mins(days[tk]?.sec||0)],
+    ["Letzte 7 Tage", mins(sum(wk,"sec"))],
+    ["Lerntage (7 Tage)", wk.filter(k=>days[k].sec>=300).length + " / 7"],
+    ["Richtig beim 1. Versuch", pct(allFirstOk, allFirst)],
+    ["Runden beendet", tests.length]
+  ].map(([a,b]) => `<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join("");
+
+  const dk = Object.keys(days).sort().reverse(), maxSec = Math.max(1, ...dk.map(k => days[k].sec));
+  $("daytab").innerHTML = `<tr><th>Tag</th><th>Zeit</th><th></th><th>Fächer</th><th>Übungen</th><th>Runden</th></tr>` + (dk.length ? dk.map(k => { const d = days[k];
+    return `<tr><td>${dlabel(k)}</td><td>${mins(d.sec)}</td><td><div class="bar"><i style="width:${100*d.sec/maxSec}%"></i></div></td><td>${Object.entries(d.subj).sort((a,b)=>b[1]-a[1]).map(([s,v])=>`<span class="chip">${esc(nm(s))} ${mins(v)}</span>`).join("")}</td><td>${d.ex ? `${d.ok} von ${d.ex} richtig` : "–"}</td><td>${d.tests||"–"}</td></tr>`; }).join("") : `<tr><td colspan="6" class="muted">Noch keine Daten.</td></tr>`);
+
+  const sk = Object.keys(subs).sort((a,b) => subs[b].sec - subs[a].sec);
+  $("subtab").innerHTML = `<tr><th>Fach</th><th>Zeit</th><th>Fragen geübt</th><th>Richtig beim 1. Versuch</th><th>Beste Runde</th><th>Zuletzt</th></tr>` + (sk.length ? sk.map(s => { const v = subs[s];
+    return `<tr><td>${esc(nm(s))}</td><td>${mins(v.sec)}</td><td>${v.first||"–"}</td><td>${v.first ? `<span class="${v.firstOk/v.first>=.7?"ok":v.firstOk/v.first<.4?"bad":""}">${pct(v.firstOk,v.first)}</span>` : "–"}</td><td>${v.best===null?"–":`<span class="${v.best>=.7?"ok":v.best<.4?"bad":""}">${Math.round(v.best*100)} %</span>`}</td><td class="muted">${new Date(v.last).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td></tr>`; }).join("") : `<tr><td colspan="6" class="muted">Noch keine Daten.</td></tr>`);
+
+  $("testtab").innerHTML = `<tr><th>Wann</th><th>Fach</th><th>Punkte</th><th>Prozent</th></tr>` + (tests.length ? tests.slice().reverse().map(e => { const p = e.x.max ? e.x.score/e.x.max : null;
+    return `<tr><td>${new Date(e.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(nm(e.s))}</td><td>${e.x.score} / ${e.x.max||"?"}</td><td>${p===null?"–":`<span class="${p>=.7?"ok":p<.4?"bad":""}">${Math.round(p*100)} %</span>`}</td></tr>`; }).join("") : `<tr><td colspan="4" class="muted">Noch keine Runde beendet.</td></tr>`);
+
+  const lastEv = ev.filter(e => e.k !== "time").slice(-15).reverse();
+  const what = e => e.k === "open" ? "Thema geöffnet" : e.k === "ex" ? (e.x.ok ? "Übungsfrage richtig ✓" : "Übungsfrage falsch ✗") : e.k === "test" ? `Runde beendet: ${e.x.score} / ${e.x.max||"?"} richtig` : e.k;
+  $("lasttab").innerHTML = lastEv.length ? lastEv.map(e => `<tr><td class="muted">${new Date(e.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(nm(e.s))}</td><td>${what(e)}</td></tr>`).join("") : `<tr><td class="muted">Noch nichts.</td></tr>`;
+}
+$("go").onclick = () => { pin = $("pin").value.trim(); load(); };
+$("pin").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
+$("days").onchange = load; $("reload").onclick = load;
+if (pin) load();
+</script>
+</body>
+</html>
