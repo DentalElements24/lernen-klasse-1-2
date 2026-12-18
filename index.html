@@ -424,7 +424,10 @@ addEventListener("pagehide", () => flush(true));
 
 // ---------- Vorlesen ----------
 let voice = null;
-function pickVoice(){ const v = speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang)); voice = v.find(x=>/Katja|Anna|Hedda|Google/i.test(x.name)) || v[0] || null; }
+function pickVoice(){ const v = speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang));
+  // beste Stimme zuerst: neuronale Stimmen (Edge "Natural", Apple "Premium"/"Erweitert"), dann Google, dann Standard
+  const rank = x => /Natural|Neural|Online/i.test(x.name) ? 0 : /Premium|Enhanced|Erweitert/i.test(x.name) ? 1 : /Google/i.test(x.name) ? 2 : /Anna|Katja|Hedda/i.test(x.name) ? 3 : 4;
+  voice = v.sort((a,b) => rank(a) - rank(b))[0] || null; }
 if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function say(t){ if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g," ").replace(/___/g," Lücke ").replace(/·/g," mal ").replace(/−/g," minus ")); u.lang="de-DE"; if (voice) u.voice = voice; u.rate = .9; speechSynthesis.speak(u); }
 
