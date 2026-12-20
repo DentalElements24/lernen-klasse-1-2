@@ -118,7 +118,7 @@ function render(ev){
     return `<tr><td>${new Date(e.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(nm(e.s))}</td><td>${e.x.score} / ${e.x.max||"?"}</td><td>${p===null?"–":`<span class="${p>=.7?"ok":p<.4?"bad":""}">${Math.round(p*100)} %</span>`}</td></tr>`; }).join("") : `<tr><td colspan="4" class="muted">Noch keine Runde beendet.</td></tr>`);
 
   const lastEv = ev.filter(e => e.k !== "time").slice(-15).reverse();
-  const what = e => e.k === "open" ? "Thema geöffnet" : e.k === "ex" ? (e.x.ok ? "Übungsfrage richtig ✓" : "Übungsfrage falsch ✗") : e.k === "game" ? (e.x.score !== undefined ? `Spiel ${GN[e.x.g]||e.x.g} beendet: ${e.x.score} Punkte` : `Spiel ${GN[e.x.g]||e.x.g} gestartet (1 Ticket)`) : e.k === "test" ? `Runde beendet: ${e.x.score} / ${e.x.max||"?"} richtig` : e.k;
+  const what = e => e.k === "open" ? "Thema geöffnet" : e.k === "ex" ? (e.x.ok ? "Übungsfrage richtig ✓" : "Übungsfrage falsch ✗") : e.k === "goal" ? `🎉 Tagesziel geschafft (${e.x.min} Min.), Extra-Ticket` : e.k === "game" ? (e.x.score !== undefined ? `Spiel ${GN[e.x.g]||e.x.g} beendet: ${e.x.score} Punkte` : `Spiel ${GN[e.x.g]||e.x.g} gestartet (1 Ticket)`) : e.k === "test" ? `Runde beendet: ${e.x.score} / ${e.x.max||"?"} richtig` : e.k;
   $("lasttab").innerHTML = lastEv.length ? lastEv.map(e => `<tr><td class="muted">${new Date(e.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(nm(e.s))}</td><td>${what(e)}</td></tr>`).join("") : `<tr><td class="muted">Noch nichts.</td></tr>`;
 }
 $("go").onclick = () => { pin = $("pin").value.trim(); load(); };

@@ -10,6 +10,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 body{min-height:100dvh}
+@media (max-width:520px){.home span{display:none}.stars{font-size:16px;padding:5px 9px}}
 header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--line);padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center}
 header button{border:0;background:none;font:inherit;cursor:pointer}
 .home{font-size:21px;font-weight:800;color:var(--ink);padding:6px 2px}
@@ -75,8 +76,9 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 <header>
   <button class="home" id="home" type="button">📚 Thore <span>· Lernen</span></button>
   <span class="sp"></span>
-  <span class="stars" id="stars">⭐ 0</span><span class="stars" id="tix" style="background:#efe4ff">🎟️ 0</span>
+  <span class="stars" id="stars">⭐ 0</span><span class="stars" id="tix" style="background:#efe4ff">🎟️ 0</span><span class="stars" id="today" style="background:#e3f7ea" title="Heute gelernt">⏱ 0/20</span>
 </header>
+<div id="toast" hidden style="position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:9;background:#1f9d55;color:#fff;font-size:20px;font-weight:800;padding:14px 22px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.2);text-align:center"></div>
 <main id="main"></main>
 <script src="spiele.js"></script>
 <script>
@@ -419,7 +421,16 @@ function send(topic, kind, data, keep){
 }
 let lastAct = Date.now(), acc = {};
 ["pointerdown","keydown","touchstart","wheel"].forEach(ev => addEventListener(ev, () => lastAct = Date.now(), {passive:true, capture:true}));
-setInterval(() => { if (curTopic && !document.hidden && Date.now() - lastAct < 120000) acc[curTopic] = (acc[curTopic]||0) + 5; }, 5000);
+const GOAL_MIN = 20;
+const todayKey = () => new Date().toLocaleDateString("sv");
+function dayState(){ if (!st.day || st.day.d !== todayKey()) st.day = {d: todayKey(), s: 0, goal: false}; return st.day; }
+function showToday(){ const d = dayState(), m = Math.floor(d.s/60), el = document.getElementById("today");
+  el.textContent = d.goal ? `⏱ ${m} Min. ✓` : `⏱ ${m}/${GOAL_MIN}`; el.title = d.goal ? "Tagesziel geschafft!" : `Heute gelernt: ${m} von ${GOAL_MIN} Minuten`; }
+function toast(t){ const el = document.getElementById("toast"); el.innerHTML = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 5000); }
+setInterval(() => { if (curTopic && !document.hidden && Date.now() - lastAct < 120000) { acc[curTopic] = (acc[curTopic]||0) + 5;
+  const d = dayState(); d.s += 5;
+  if (!d.goal && d.s >= GOAL_MIN*60) { d.goal = true; st.tickets++; showStars(); toast("🎉 Tagesziel geschafft: " + GOAL_MIN + " Minuten gelernt!<br>Du bekommst ein Extra-Ticket 🎟️"); say("Super! Tagesziel geschafft. Du bekommst ein Extra-Ticket."); send(curTopic, "goal", {min: GOAL_MIN}); }
+  save(); showToday(); } }, 5000);
 function flush(keep){ for (const [t,sec] of Object.entries(acc)) if (sec >= 5) send(t, "time", {sec: Math.min(sec,900)}, keep); acc = {}; }
 setInterval(() => flush(false), 60000);
 addEventListener("visibilitychange", () => { if (document.hidden) flush(true); });
@@ -503,7 +514,7 @@ document.getElementById("home").onclick = () => go("");
 let stopGame = null;
 function spieleView(){
   const n3 = threeStars();
-  main.innerHTML = `<h2>🎮 Spiele</h2><p class="hint">Jede Runde mit 3 Sternen bringt ein Ticket 🎟️ (pro Thema eins am Tag). Ein Spiel kostet ein Ticket. Du hast <b>${st.tickets}</b> Ticket${st.tickets===1?"":"s"} und <b>${n3}</b> ${n3 === 1 ? "Thema" : "Themen"} mit 3 Sternen.</p>
+  main.innerHTML = `<h2>🎮 Spiele</h2><p class="hint">Jede Runde mit 3 Sternen bringt ein Ticket 🎟️ (pro Thema eins am Tag). Wer an einem Tag 20 Minuten lernt, bekommt ein Extra-Ticket. Ein Spiel kostet ein Ticket. Du hast <b>${st.tickets}</b> Ticket${st.tickets===1?"":"s"} und <b>${n3}</b> ${n3 === 1 ? "Thema" : "Themen"} mit 3 Sternen.</p>
   <div class="tiles" style="margin-top:12px">${SPIELE.map(g => { const ok = unlocked(g), best = st.games[g.id]?.best;
     return `<button class="tile" data-g="${g.id}" ${ok ? "" : 'style="opacity:.55"'}><span class="ic">${ok ? g.ic : "🔒"}</span><span><b>${g.name}</b><small>${ok ? (best !== undefined ? "Rekord: " + best + " Punkte" : "Freigeschaltet!") : "Noch " + (g.need - n3) + (g.need - n3 === 1 ? " Thema" : " Themen") + " mit 3 Sternen"}</small></span><span class="st">${ok ? "🎟️ 1" : ""}</span></button>`; }).join("")}</div>`;
   main.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
@@ -591,7 +602,7 @@ function round(t){
   }
   show();
 }
-showStars(); route();
+showStars(); showToday(); route();
 </script>
 </body>
 </html>
