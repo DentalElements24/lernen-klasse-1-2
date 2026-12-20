@@ -420,19 +420,19 @@ function send(topic, kind, data, keep){
     body: JSON.stringify({p_device:dev, p_subject:"k12-"+topic, p_kind:kind, p_data:data||{}})}).catch(()=>{}); } catch(e){}
 }
 let lastAct = Date.now(), acc = {};
-["pointerdown","keydown","touchstart","wheel"].forEach(ev => addEventListener(ev, () => lastAct = Date.now(), {passive:true, capture:true}));
+["pointerdown","keydown","touchstart","touchmove","click","scroll","wheel","input"].forEach(ev => addEventListener(ev, () => lastAct = Date.now(), {passive:true, capture:true}));
 const GOAL_MIN = 20;
 const todayKey = () => new Date().toLocaleDateString("sv");
 function dayState(){ if (!st.day || st.day.d !== todayKey()) st.day = {d: todayKey(), s: 0, goal: false}; return st.day; }
 function showToday(){ const d = dayState(), m = Math.floor(d.s/60), el = document.getElementById("today");
   el.textContent = d.goal ? `⏱ ${m} Min. ✓` : `⏱ ${m}/${GOAL_MIN}`; el.title = d.goal ? "Tagesziel geschafft!" : `Heute gelernt: ${m} von ${GOAL_MIN} Minuten`; }
 function toast(t){ const el = document.getElementById("toast"); el.innerHTML = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 5000); }
-setInterval(() => { if (curTopic && !document.hidden && Date.now() - lastAct < 120000) { acc[curTopic] = (acc[curTopic]||0) + 5;
+setInterval(() => { if (curTopic && !document.hidden && Date.now() - lastAct < 180000) { acc[curTopic] = (acc[curTopic]||0) + 5;
   const d = dayState(); d.s += 5;
   if (!d.goal && d.s >= GOAL_MIN*60) { d.goal = true; st.tickets++; showStars(); toast("🎉 Tagesziel geschafft: " + GOAL_MIN + " Minuten gelernt!<br>Du bekommst ein Extra-Ticket 🎟️"); say("Super! Tagesziel geschafft. Du bekommst ein Extra-Ticket."); send(curTopic, "goal", {min: GOAL_MIN}); }
   save(); showToday(); } }, 5000);
 function flush(keep){ for (const [t,sec] of Object.entries(acc)) if (sec >= 5) send(t, "time", {sec: Math.min(sec,900)}, keep); acc = {}; }
-setInterval(() => flush(false), 60000);
+setInterval(() => flush(false), 30000);
 addEventListener("visibilitychange", () => { if (document.hidden) flush(true); });
 addEventListener("pagehide", () => flush(true));
 
